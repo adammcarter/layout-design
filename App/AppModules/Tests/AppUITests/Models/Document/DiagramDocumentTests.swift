@@ -19,8 +19,6 @@ struct DiagramDocumentTests {
       fill: color,
       outline: DiagramStroke(color: color, width: 1, pattern: .solid),
       cornerRadius: 12,
-      badge: nil,
-      isCrossedOut: false,
       container: nil,
       position: DiagramPosition(point: Point(x: 10, y: 20), isPlacedByPerson: true),
       size: nil,

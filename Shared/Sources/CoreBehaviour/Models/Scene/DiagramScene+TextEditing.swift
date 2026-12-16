@@ -201,7 +201,6 @@ extension DiagramScene {
           role: .connectorLabel,
           frame: line,
           isCentered: true,
-          isStruckThrough: false,
         ),
       ],
     )

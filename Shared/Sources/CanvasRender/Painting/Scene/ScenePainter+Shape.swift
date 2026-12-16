@@ -32,24 +32,6 @@ extension ScenePainter {
     fill(Self.capsule(in: label), with: canvasColor, in: context)
   }
 
-  /// A badge: a capsule in its colour with its text centred in white.
-  func paintBadge(
-    _ badge: SceneBadge,
-    in context: CGContext,
-  ) {
-    fill(Self.capsule(in: badge.frame.cgRect), with: badge.color.cgColor, in: context)
-    paintText(
-      SceneText(
-        text: badge.text,
-        role: .badge,
-        frame: badge.frame,
-        isCentered: true,
-        isStruckThrough: false,
-      ),
-      in: context,
-    )
-  }
-
   static func path(
     of form: ShapeForm,
     in rect: CGRect,

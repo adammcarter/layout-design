@@ -11,9 +11,6 @@ struct EdgeChange: Equatable {
   let preset: ConnectorPreset?
   let label: String?
   let tech: String?
-
-  /// The new badge: nil when not given, `.some(nil)` for existing, which is none.
-  let status: BadgePreset??
   let ends: ConnectorEnds?
 
   init(_ arguments: ToolArguments) throws(AgentToolError) {
@@ -23,7 +20,6 @@ struct EdgeChange: Equatable {
 
     do throws(PresetError) {
       preset = try arguments.string("kind").map(ConnectorPreset.init(word:))
-      status = try arguments.string("status").map(StatusWord.badge(for:))
       ends = try arguments.string("arrows").map(ConnectorEnds.init(word:))
     } catch {
       throw .edgeRefused(.unknownWord(error))
@@ -38,7 +34,7 @@ struct EdgeChange: Equatable {
   }
 
   /// The arrow with the change made, checked against what its kind takes. A new kind keeps
-  /// the label, tech and status, and sets the arrowheads to its own.
+  /// the label and tech, and sets the arrowheads to its own.
   func apply(to original: DiagramConnector) throws(EdgeRefusal) -> DiagramConnector {
     var connector = original
     if let preset, preset != Self.kind(of: original) {
@@ -56,9 +52,6 @@ struct EdgeChange: Equatable {
     }
     if let tech {
       connector.subtitle = tech
-    }
-    if let status {
-      StatusWord.apply(status, to: &connector)
     }
     ends?.apply(to: &connector)
 

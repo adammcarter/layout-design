@@ -15,21 +15,16 @@ public struct SceneText: Equatable, Hashable, Sendable {
   /// Whether the text is centred in its line, rather than left-aligned.
   public var isCentered: Bool
 
-  /// Whether the text is drawn struck through.
-  public var isStruckThrough: Bool
-
   /// Creates a value from every one of its fields.
   public init(
     text: String,
     role: TextRole,
     frame: Rect,
     isCentered: Bool,
-    isStruckThrough: Bool,
   ) {
     self.text = text
     self.role = role
     self.frame = frame
     self.isCentered = isCentered
-    self.isStruckThrough = isStruckThrough
   }
 }

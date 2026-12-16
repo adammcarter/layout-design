@@ -42,8 +42,6 @@ enum Sample {
       fill: ink,
       outline: stroke(.solid),
       cornerRadius: 8,
-      badge: nil,
-      isCrossedOut: false,
       container: container.map(identifier),
       position: nil,
       size: nil,
@@ -66,8 +64,6 @@ enum Sample {
       line: stroke(pattern),
       startHead: nil,
       endHead: .filled,
-      badge: nil,
-      isCrossedOut: false,
       presetName: nil,
     )
   }
@@ -77,8 +73,8 @@ enum Sample {
     direction: .down,
   )
 
-  /// A diagram that uses every form, icon, head and pattern, a frame holding shapes, a badge,
-  /// a crossed-out item, placed and unplaced positions, a size, and pinned and free notes.
+  /// A diagram that uses every form, icon, head and pattern, a frame holding shapes, placed and
+  /// unplaced positions, a size, and pinned and free notes.
   static func rich() throws(DiagramError) -> Diagram {
     try Diagram(
       title: "Rich sample",
@@ -97,12 +93,10 @@ enum Sample {
 
     var api = try shape("api", form: .rectangle, icon: .hexagon, container: "system")
     api.subtitle = "Swift"
-    api.badge = DiagramBadge(text: "NEW", color: ink)
     api.presetName = try PresetName(validating: "service")
     api.position = DiagramPosition(point: Point(x: 10, y: 20), isPlacedByPerson: false)
 
     var store = try shape("store", form: .ellipse, icon: .cylinder, container: "system")
-    store.isCrossedOut = true
     store.outline = stroke(.dashed)
 
     return try [
@@ -123,11 +117,9 @@ enum Sample {
     call.label = "reads"
     call.subtitle = "SQL"
     call.startHead = .open
-    call.badge = DiagramBadge(text: "CHANGED", color: ink)
     call.presetName = try PresetName(validating: "data")
 
     var loop = try connector("api--api", from: "api", to: "api", pattern: .dashed)
-    loop.isCrossedOut = true
     loop.endHead = .open
 
     var toFrame = try connector("person--system", from: "person", to: "system", pattern: .dotted)

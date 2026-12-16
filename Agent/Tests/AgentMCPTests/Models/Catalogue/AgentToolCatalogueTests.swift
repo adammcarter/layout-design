@@ -135,15 +135,12 @@ struct AgentToolCatalogueTests {
   }
 
   @Test
-  func `arrows offer every kind and arrowhead word, and every status word with existing`(
-  ) throws {
+  func `arrows offer every kind and arrowhead word`() throws {
     let edge = try properties(of: .addEdges, at: ["edges"])
     let update = try properties(of: .updateEdge, at: [])
 
     #expect(edge["kind"]?.objectValue?["enum"] == words(ConnectorPreset.allCases.map(\.word)))
     #expect(edge["arrows"]?.objectValue?["enum"] == ["end", "none", "both"])
-    #expect(edge["status"]?.objectValue?["enum"] == statuses)
-    #expect(update["status"]?.objectValue?["enum"] == statuses)
     #expect(update["arrows"]?.objectValue?["enum"] == ["end", "none", "both"])
   }
 
@@ -186,11 +183,10 @@ struct AgentToolCatalogueTests {
   }
 
   @Test
-  func `add_nodes offers every kind, status and colour word the presets know`() throws {
+  func `add_nodes offers every kind and colour word the presets know`() throws {
     let node = try nodeProperties()
 
     #expect(node["kind"]?.objectValue?["enum"] == words(ShapePreset.allCases.map(\.word)))
-    #expect(node["status"]?.objectValue?["enum"] == statuses)
     #expect(node["color"]?.objectValue?["enum"] == words(ColorName.allCases.map(\.word)))
   }
 
@@ -203,7 +199,7 @@ struct AgentToolCatalogueTests {
 
     #expect(items.objectValue?["required"] == ["kind", "name"])
     #expect(try Set(nodeProperties().keys) == [
-      "id", "kind", "name", "tech", "description", "parent", "status", "color",
+      "id", "kind", "name", "tech", "description", "parent", "color",
     ])
   }
 
@@ -236,10 +232,6 @@ struct AgentToolCatalogueTests {
     #expect(focus["items"] == ["type": "string"])
     #expect(focus["minItems"] == 1)
     #expect(focus["maxItems"] == 50)
-  }
-
-  private var statuses: Value {
-    words(["existing"] + BadgePreset.allCases.map(\.word))
   }
 
   private func nodeProperties() throws -> [String: Value] {

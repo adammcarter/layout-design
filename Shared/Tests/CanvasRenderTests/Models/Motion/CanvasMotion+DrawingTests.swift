@@ -6,8 +6,8 @@ import Testing
 
 /// An arrow a change added draws itself from its start to its end over 0.3 s, easing in and out,
 /// at full opacity: from the start of the arrive beat when the change adds no shape, note or
-/// card, otherwise once the arrive beat is 60% through its time. Its label and badge fade in over
-/// the next 0.15 s, easing out, and a note pinned to it arrives as notes do once its line is
+/// card, otherwise once the arrive beat is 60% through its time. Its label fades in over the
+/// next 0.15 s, easing out, and a note pinned to it arrives as notes do once its line is
 /// whole. Ease in and out is 0.12916 a quarter of the way, 0.5 at half way and 0.87084 three
 /// quarters of the way; ease-out at half way 0.68464 (`TimingCurveTests`).
 struct CanvasMotionDrawingTests {

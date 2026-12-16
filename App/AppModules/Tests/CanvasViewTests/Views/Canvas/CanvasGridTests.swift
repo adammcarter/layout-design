@@ -138,7 +138,6 @@ struct CanvasGridTests {
       hasBase: true,
       icon: nil,
       texts: [],
-      badge: nil,
     )
   }
 

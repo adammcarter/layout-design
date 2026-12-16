@@ -6,7 +6,6 @@ struct DiagramValidatorNumbersTests {
   static let colorFields: [NumberField] = [
     .fill,
     .outlineColor,
-    .badgeColor,
     .lineColor,
   ]
 
@@ -150,8 +149,6 @@ struct DiagramValidatorNumbersTests {
       shape.outline.width = value
     case .cornerRadius:
       shape.cornerRadius = value
-    case .badgeColor:
-      shape.badge = DiagramBadge(text: "New", color: color(component: 3, value: value))
     case .lineColor:
       connector.line.color?.blue = value
     case .lineWidth:

@@ -27,7 +27,6 @@ struct CanvasFlagsMotionTests {
         hasBase: false,
         icon: nil,
         texts: [],
-        badge: nil,
       )
     }
     return DiagramScene(

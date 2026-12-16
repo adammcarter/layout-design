@@ -113,8 +113,6 @@ struct CanvasArrivalTests {
         line: DiagramStroke(color: nil, width: 1, pattern: .solid),
         startHead: nil,
         endHead: .filled,
-        badge: nil,
-        isCrossedOut: false,
         presetName: nil,
       ))
     }

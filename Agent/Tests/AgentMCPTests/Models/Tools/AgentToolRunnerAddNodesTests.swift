@@ -154,10 +154,10 @@ struct AgentToolRunnerAddNodesTests {
     let project = try opened("plan")
     let runner = makeRunner(project: project.url)
     let nodes: [Value] = [
-      ["kind": "group", "name": "Backend", "status": "changed"],
+      ["kind": "group", "name": "Backend"],
       [
         "kind": "service", "name": "API", "tech": "Swift", "description": "Orders",
-        "parent": "backend", "status": "new",
+        "parent": "backend",
       ],
       ["kind": "ellipse", "name": "Start", "color": "green"],
     ]
@@ -170,29 +170,33 @@ struct AgentToolRunnerAddNodesTests {
 
     let readout = try value(ofJSON: text(of: result))
     #expect(readout.objectValue?["nodes"] == [
-      ["id": "backend", "kind": "group", "name": "Backend", "status": "changed"],
+      ["id": "backend", "kind": "group", "name": "Backend"],
       [
         "id": "api", "kind": "service", "name": "API", "tech": "Swift", "description": "Orders",
-        "parent": "backend", "status": "new",
+        "parent": "backend",
       ],
       ["id": "start", "kind": "ellipse", "name": "Start", "color": "green"],
     ])
   }
 
   @Test
-  func `status existing adds a box with no badge, which reads back with no status`() async throws {
+  func `a node that still sends a status is refused as a field it does not take`() async throws {
     let project = try opened("plan")
     let runner = makeRunner(project: project.url)
+    let before = try Data(contentsOf: diagramFile("plan", in: project.url))
 
-    let result = try await runner.run(toolName: "add_nodes", arguments: [
-      "diagram": "plan",
-      "nodes": [["kind": "service", "name": "API", "status": "existing"]],
-    ])
+    let error = try await #require(throws: MCPError.self) {
+      try await runner.run(toolName: "add_nodes", arguments: [
+        "diagram": "plan",
+        "nodes": [["kind": "service", "name": "API", "status": "new"]],
+      ])
+    }
 
-    #expect(result.isError != true)
-    #expect(try savedDiagram("plan", in: project.url).shapes.first?.badge == nil)
-    let nodes = try await readout("plan", with: runner)["nodes"]
-    #expect(nodes == [["id": "api", "kind": "service", "name": "API"]])
+    #expect(error.code == -32602)
+    #expect(error.localizedDescription.contains(
+      "nodes[0] has \"status\", which it does not take",
+    ))
+    #expect(try Data(contentsOf: diagramFile("plan", in: project.url)) == before)
   }
 
   /// A project folder holding an empty diagram of the name, as open_diagram makes it.

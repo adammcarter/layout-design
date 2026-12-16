@@ -62,13 +62,10 @@ struct AgentToolRunnerAddEdgesTests {
     _ = try await runner.run(toolName: "add_edges", arguments: [
       "diagram": "shop",
       "edges": [
-        [
-          "from": "web", "to": "api", "kind": "data", "label": "rows", "tech": "HTTPS",
-          "status": "new",
-        ],
-        ["from": "api", "to": "web", "kind": "plain", "arrows": "both", "status": "removed"],
+        ["from": "web", "to": "api", "kind": "data", "label": "rows", "tech": "HTTPS"],
+        ["from": "api", "to": "web", "kind": "plain", "arrows": "both"],
         ["from": "shop", "to": "api", "kind": "plain", "label": "holds", "arrows": "none"],
-        ["from": "api", "to": "shop", "kind": "depends", "label": "needs", "status": "existing"],
+        ["from": "api", "to": "shop", "kind": "depends", "label": "needs"],
       ],
     ])
 
@@ -77,12 +74,9 @@ struct AgentToolRunnerAddEdgesTests {
       ["id": "web--api", "from": "web", "to": "api", "kind": "sync", "label": "orders"],
       [
         "id": "web--api-2", "from": "web", "to": "api", "kind": "data", "label": "rows",
-        "tech": "HTTPS", "status": "new",
+        "tech": "HTTPS",
       ],
-      [
-        "id": "api--web", "from": "api", "to": "web", "kind": "plain", "arrows": "both",
-        "status": "removed",
-      ],
+      ["id": "api--web", "from": "api", "to": "web", "kind": "plain", "arrows": "both"],
       [
         "id": "shop--api", "from": "shop", "to": "api", "kind": "plain", "label": "holds",
         "arrows": "none",

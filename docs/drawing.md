@@ -13,8 +13,8 @@ Diagram --> DiagramScene(diagram:measurer:) --> ScenePainter --> SceneDrawingVie
 
 **Diagram to scene.** `DiagramScene` holds `shapes` (frames first, outer before inner, then the rest in diagram order), `connectors`, `notes` and `figures` in diagram order, and `bounds`. Each part carries exact frames:
 
-- `SceneShape`: frame, form, corner radius, fill and outline as drawn, whether it has an opaque base, its `SceneIcon`, `SceneText`s and `SceneBadge`.
-- `SceneConnector`: its route's `points` from one shape's outline to the other's, its line as drawn, a `SceneHead` per end that has one, a `SceneLabel` pill and a badge.
+- `SceneShape`: frame, form, corner radius, fill and outline as drawn, whether it has an opaque base, its `SceneIcon` and `SceneText`s.
+- `SceneConnector`: its route's `points` from one shape's outline to the other's, its line as drawn, a `SceneHead` per end that has one, and a `SceneLabel` pill.
 - `SceneNote`: the card's frame, one `SceneText` per line, and a `ScenePin` from the card to its item.
 - `SceneFigure`: the card's frame, its `pictureFrame` at the figure's size, and its title, when it has one, as one `SceneText` the painter cuts to fit.
 
@@ -22,15 +22,11 @@ Where each item goes is the layout's job ([layout.md](layout.md)). The scene car
 
 **Sizes.** A shape with no saved size fits its text by its form's rule. An unsized rectangle, ellipse or diamond wraps a title wider than 136 points (104 beside a rectangle's icon) onto two lines, the last ellipsized if cut, sized as for a title that fills that room plus a line, so a rectangle whose title wraps is 160 wide and none is wider because of its title. A saved size keeps one cut line. An edited wrapped title shows whole on line one. An unsized frame wraps what it holds. A figure's card is its size padded, plus a title strip; nothing is measured. Every size and gap is in `ShapeMetrics`, `ConnectorMetrics`, `NoteMetrics` and `FigureMetrics`.
 
-**Connectors.** A line that meets an ellipse or diamond off the middle of a side carries on to the outline. A zero-length line has no heads. Label and subtitle stack in one pill centred on the route's label point, cut to a maximum width; a badge sits just after the pill, or on the label point when there is no label.
+**Connectors.** A line that meets an ellipse or diamond off the middle of a side carries on to the outline. A zero-length line has no heads. Label and subtitle stack in one pill centred on the route's label point, cut to a maximum width.
 
 **Note cards.** A card has a fixed width and is as tall as its lines. Words stay whole unless wider than the card; a newline starts a line, runs of spaces count as one, trailing blank lines are dropped. The pin runs between the nearest sides of card and item, ending on the item's outline (a connector's label, or where it would sit); a card over its item has no pin.
 
-**Drawing rules.** `DrawingRules` holds the only places where what is drawn differs from what is stored:
-
-1. An icon takes the stored outline colour at full opacity.
-2. A shape or connector with a badge is outlined in the badge's colour, at a minimum width.
-3. A crossed-out item is dashed and its title or label struck through.
+**Drawing rules.** `DrawingRules` holds the only place where what is drawn differs from what is stored: an icon takes the stored outline colour at full opacity.
 
 **Painting.** `ScenePainter.paint(_:in:)` paints in this order:
 
@@ -39,7 +35,7 @@ Where each item goes is the layout's job ([layout.md](layout.md)). The scene car
 | 1 | Frames |
 | 2 | Connector lines and heads |
 | 3 | Every other shape |
-| 4 | Connector label pills and badges |
+| 4 | Connector label pills |
 | 5 | Figure cards and their pictures |
 | 6 | Note pins, then note cards |
 | 7 | Change rings |

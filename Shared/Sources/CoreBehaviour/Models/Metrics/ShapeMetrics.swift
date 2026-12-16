@@ -41,10 +41,6 @@ enum ShapeMetrics {
   static let frameTitleOffset = 10.0
   static let frameTitlePadding = (horizontal: 8.0, vertical: 3.0)
 
-  static let badgePadding = (horizontal: 6.0, vertical: 2.0)
-  static let badgeRise = 13.0
-  static let badgeInset = 8.0
-
   static let parkingDrop = 40.0
   static let parkingGap = 24.0
 
@@ -148,28 +144,6 @@ enum ShapeMetrics {
         y: frame.minY - frameTitleOffset + frameTitlePadding.vertical,
       ),
       size: textSize,
-    )
-  }
-
-  /// A badge, padding included, rising above the shape's top edge near its right edge.
-  static func badgeFrame(
-    on frame: Rect,
-    textSize: Size,
-  ) -> Rect {
-    let width = textSize.width + badgePadding.horizontal * 2
-    return Rect(
-      x: frame.maxX - badgeInset - width,
-      y: frame.minY - badgeRise,
-      width: width,
-      height: textSize.height + badgePadding.vertical * 2,
-    )
-  }
-
-  /// A badge's size, padding included.
-  static func badgeSize(textSize: Size) -> Size {
-    Size(
-      width: textSize.width + badgePadding.horizontal * 2,
-      height: textSize.height + badgePadding.vertical * 2,
     )
   }
 

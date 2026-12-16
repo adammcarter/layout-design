@@ -26,7 +26,6 @@ enum SceneSample {
       hasBase: hasBase,
       icon: nil,
       texts: [],
-      badge: nil,
     )
   }
 
@@ -56,7 +55,6 @@ enum SceneSample {
     line: DiagramStroke,
     endHead: SceneHead? = nil,
     label: SceneLabel? = nil,
-    badge: SceneBadge? = nil,
   ) throws -> SceneConnector {
     try SceneConnector(
       id: ItemIdentifier(validating: id),
@@ -65,7 +63,6 @@ enum SceneSample {
       startHead: nil,
       endHead: endHead,
       label: label,
-      badge: badge,
     )
   }
 

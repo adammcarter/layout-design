@@ -54,8 +54,8 @@ public struct ScenePainter: Sendable {
   }
 
   /// Paints the scene, each item at its look, if it has one (`ItemLook`): the frames, then every
-  /// connector's line and heads, then every other shape, then every connector's label and badge,
-  /// then every figure's card with its picture from the pictures by its id (pending when it has
+  /// connector's line and heads, then every other shape, then every connector's label, then
+  /// every figure's card with its picture from the pictures by its id (pending when it has
   /// none), then every note's pin, then every note's card, every text included, the one being
   /// edited in place too, each item the change in `changing` altered cross-faded in its own place
   /// from how the scene before drew it, then the change rings it gives, then a ring round every
@@ -329,7 +329,7 @@ public struct ScenePainter: Sendable {
     TextStyle.font(for: role)
   }
 
-  /// A shape: its body, its icon, its texts and its badge.
+  /// A shape: its body, its icon and its texts.
   func paint(
     _ shape: SceneShape,
     in context: CGContext,
@@ -343,9 +343,6 @@ public struct ScenePainter: Sendable {
         paintLabel(under: text, in: context)
       }
       paintText(text, in: context)
-    }
-    if let badge = shape.badge {
-      paintBadge(badge, in: context)
     }
   }
 }

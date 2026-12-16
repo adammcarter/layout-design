@@ -24,12 +24,6 @@ public struct DiagramConnector: Equatable, Hashable, Sendable {
   /// The arrowhead at the end, or none.
   public var endHead: ConnectorHead?
 
-  /// The badge shown on the connector, if any.
-  public var badge: DiagramBadge?
-
-  /// Whether the connector is drawn crossed out.
-  public var isCrossedOut: Bool
-
   /// The name of the preset the connector came from, if any; stored, never interpreted.
   public var presetName: PresetName?
 
@@ -43,8 +37,6 @@ public struct DiagramConnector: Equatable, Hashable, Sendable {
     line: DiagramStroke,
     startHead: ConnectorHead?,
     endHead: ConnectorHead?,
-    badge: DiagramBadge?,
-    isCrossedOut: Bool,
     presetName: PresetName?,
   ) {
     self.id = id
@@ -55,8 +47,6 @@ public struct DiagramConnector: Equatable, Hashable, Sendable {
     self.line = line
     self.startHead = startHead
     self.endHead = endHead
-    self.badge = badge
-    self.isCrossedOut = isCrossedOut
     self.presetName = presetName
   }
 }

@@ -12,8 +12,6 @@ enum TextStyle {
       NSFont.systemFont(ofSize: 11, weight: .regular) as CTFont
     case .frameTitle:
       NSFont.systemFont(ofSize: 11, weight: .medium) as CTFont
-    case .badge:
-      NSFont.systemFont(ofSize: 9, weight: .bold) as CTFont
     case .connectorLabel:
       NSFont.systemFont(ofSize: 11, weight: .regular) as CTFont
     case .connectorSubtitle:

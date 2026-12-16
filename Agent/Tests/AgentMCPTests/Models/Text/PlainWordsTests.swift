@@ -156,7 +156,6 @@ struct PlainWordsTests {
       api.detail = "Takes orders"
       api.container = nil
       ShapePreset.datastore.apply(to: &api)
-      BadgePreset.new.apply(to: &api)
     }
     now = try changingShape("web", in: now) { web in
       web.title = "Web app"
@@ -180,7 +179,6 @@ struct PlainWordsTests {
     call.subtitle = "HTTPS"
     ConnectorPreset.plain.apply(to: &call)
     ConnectorEnds.both.apply(to: &call)
-    BadgePreset.changed.apply(to: &call)
     var note = try #require(now.notes.first)
     note.text = "Hot"
     note.pinnedTo = try identifier("web")
@@ -223,7 +221,7 @@ private func refusals() throws -> [AgentToolError] {
   ]
   let presetErrors: [PresetError] = [
     .unknownShapePreset("blob"), .unknownConnectorPreset("blob"), .unknownConnectorEnds("blob"),
-    .unknownBadgePreset("blob"), .unknownColorName("blob"),
+    .unknownColorName("blob"),
   ]
   let itemRefusals: [ItemRefusal] = [
     .notInDiagram(["ghost"]), .wrongSort("api", isA: .box, wanted: .arrow),

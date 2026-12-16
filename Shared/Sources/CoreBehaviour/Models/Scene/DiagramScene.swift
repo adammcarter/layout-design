@@ -8,7 +8,7 @@ public struct DiagramScene: Equatable, Hashable, Sendable {
   public var shapes: [SceneShape]
 
   /// The connectors in diagram order. Their lines and heads are drawn over the frames and
-  /// under every other shape; their labels and badges are drawn over the shapes.
+  /// under every other shape; their labels are drawn over the shapes.
   public var connectors: [SceneConnector]
 
   /// The notes in diagram order, drawn over everything else.
@@ -18,7 +18,7 @@ public struct DiagramScene: Equatable, Hashable, Sendable {
   public var figures: [SceneFigure]
 
   /// The union of everything drawn: every shape's frame, every connector's line, heads and label,
-  /// every badge, every note's card and pin, and every figure's card; nil when there is nothing.
+  /// every note's card and pin, and every figure's card; nil when there is nothing.
   public var bounds: Rect?
 
   /// The selection box the person is drawing, in the scene's units, painted over everything;
@@ -120,9 +120,8 @@ public struct DiagramScene: Equatable, Hashable, Sendable {
     _ notes: [SceneNote],
     _ figures: [SceneFigure] = [],
   ) -> Rect? {
-    let frames = shapes.flatMap { shape in
-      [shape.frame] + [shape.badge?.frame].compactMap(\.self)
-    } + connectors.flatMap(\.drawnFrames) + notes.flatMap(\.drawnFrames) + figures.map(\.frame)
+    let frames = shapes.map(\.frame) + connectors.flatMap(\.drawnFrames)
+      + notes.flatMap(\.drawnFrames) + figures.map(\.frame)
 
     var bounds: Rect?
     for frame in frames {

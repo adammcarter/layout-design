@@ -17,19 +17,16 @@ struct ShapePresetTests {
     arguments: ShapePreset.allCases,
     ColorName.allCases,
   )
-  func `every preset with any colour and badge is still accepted`(
+  func `every preset with any colour is still accepted`(
     preset: ShapePreset,
     color: ColorName,
   ) throws {
-    for badge in BadgePreset.allCases {
-      var shape = try Sample.shape(preset)
-      color.apply(to: &shape)
-      badge.apply(to: &shape)
+    var shape = try Sample.shape(preset)
+    color.apply(to: &shape)
 
-      let diagram = try Sample.diagram(holding: shape)
+    let diagram = try Sample.diagram(holding: shape)
 
-      #expect(diagram.shapes.first == shape)
-    }
+    #expect(diagram.shapes.first == shape)
   }
 
   @Test(arguments: ShapePreset.allCases)
@@ -53,11 +50,9 @@ struct ShapePresetTests {
   }
 
   @Test(arguments: ShapePreset.allCases)
-  func `a made shape has no badge, no position and no size`(preset: ShapePreset) throws {
+  func `a made shape has no position and no size`(preset: ShapePreset) throws {
     let shape = try Sample.shape(preset)
 
-    #expect(shape.badge == nil)
-    #expect(!shape.isCrossedOut)
     #expect(shape.position == nil)
     #expect(shape.size == nil)
   }
@@ -102,7 +97,6 @@ struct ShapePresetTests {
     preset: ShapePreset,
   ) throws {
     var shape = try Sample.shape(original, container: "frame")
-    BadgePreset.removed.apply(to: &shape)
     shape.position = DiagramPosition(
       point: Point(x: 12, y: -8),
       isPlacedByPerson: true,
@@ -123,8 +117,6 @@ struct ShapePresetTests {
     #expect(shape.container == before.container)
     #expect(shape.position == before.position)
     #expect(shape.size == before.size)
-    #expect(shape.badge == before.badge)
-    #expect(shape.isCrossedOut == before.isCrossedOut)
     #expect(shape.form == fresh.form)
     #expect(shape.cornerRadius == fresh.cornerRadius)
     #expect(shape.icon == fresh.icon)

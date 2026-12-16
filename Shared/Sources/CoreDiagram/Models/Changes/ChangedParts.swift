@@ -6,8 +6,8 @@ public struct ChangedParts: OptionSet, Hashable, Sendable {
   /// note's text, a figure's title or source.
   public static let text = ChangedParts(rawValue: 1 << 0)
 
-  /// How it is drawn: a shape's form, icon, fill, outline, corner radius, badge, crossing
-  /// out or preset name; a connector's line, heads, badge, crossing out or preset name.
+  /// How it is drawn: a shape's form, icon, fill, outline, corner radius or preset name; a
+  /// connector's line, heads or preset name.
   public static let style = ChangedParts(rawValue: 1 << 1)
 
   /// What it hangs on: a shape's container, a connector's ends, a note's pin, a figure's

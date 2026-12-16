@@ -31,8 +31,6 @@ enum BigDiagram {
         fill: nil,
         outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
         cornerRadius: 12,
-        badge: nil,
-        isCrossedOut: false,
         container: nil,
         position: nil,
         size: nil,
@@ -57,8 +55,6 @@ enum BigDiagram {
         fill: nil,
         outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
         cornerRadius: 12,
-        badge: nil,
-        isCrossedOut: false,
         container: groups[index / 10].id,
         position: DiagramPosition(
           point: Point(x: Double(index % 10) * 180, y: Double(index / 10) * 160),
@@ -91,8 +87,6 @@ enum BigDiagram {
         line: DiagramStroke(color: nil, width: 1, pattern: .solid),
         startHead: nil,
         endHead: .filled,
-        badge: nil,
-        isCrossedOut: false,
         presetName: nil,
       )
     }

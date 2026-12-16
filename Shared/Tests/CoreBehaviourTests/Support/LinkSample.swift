@@ -56,8 +56,6 @@ enum LinkSample {
       line: DiagramStroke(color: Sample.fill, width: 3, pattern: .dashed),
       startHead: .open,
       endHead: .filled,
-      badge: Sample.badge,
-      isCrossedOut: true,
       presetName: PresetName(validating: "kept"),
     )
   }

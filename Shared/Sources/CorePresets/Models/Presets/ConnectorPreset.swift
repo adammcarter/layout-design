@@ -49,7 +49,7 @@ public enum ConnectorPreset: Hashable, Sendable, CaseIterable {
     self = preset
   }
 
-  /// A new connector in this preset's look, with no badge and not crossed out.
+  /// A new connector in this preset's look.
   public func makeConnector(
     id: ItemIdentifier,
     from: ItemIdentifier,
@@ -66,8 +66,6 @@ public enum ConnectorPreset: Hashable, Sendable, CaseIterable {
       line: Palette.line(for: self),
       startHead: nil,
       endHead: Palette.endHead(for: self),
-      badge: nil,
-      isCrossedOut: false,
       presetName: try? PresetName(validating: word),
     )
   }

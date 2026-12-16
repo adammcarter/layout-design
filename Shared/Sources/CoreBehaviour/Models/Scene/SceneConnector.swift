@@ -23,9 +23,6 @@ public struct SceneConnector: Equatable, Hashable, Sendable {
   /// The label, if the connector has a label or a subtitle.
   public var label: SceneLabel?
 
-  /// The badge, if the connector has one.
-  public var badge: SceneBadge?
-
   /// The point its route centres its label on, in the scene's units: where a new label goes.
   /// The origin for a connector made from plain values.
   public var labelPoint = Point.zero
@@ -44,7 +41,6 @@ public struct SceneConnector: Equatable, Hashable, Sendable {
     startHead: SceneHead?,
     endHead: SceneHead?,
     label: SceneLabel?,
-    badge: SceneBadge?,
     isSelected: Bool = false,
   ) {
     self.id = id
@@ -53,7 +49,6 @@ public struct SceneConnector: Equatable, Hashable, Sendable {
     self.startHead = startHead
     self.endHead = endHead
     self.label = label
-    self.badge = badge
     self.isSelected = isSelected
   }
 }

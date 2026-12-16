@@ -6,5 +6,4 @@ enum ConnectorMetrics {
   static let labelPadding = (horizontal: 7.0, vertical: 2.0)
   static let labelCornerRadius = 9.0
   static let maximumLabelTextWidth = 240.0
-  static let badgeGap = 4.0
 }

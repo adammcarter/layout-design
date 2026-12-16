@@ -3,9 +3,9 @@ import CoreDiagram
 import CoreGeometry
 import Testing
 
-/// Walls that a note's room to breathe does not already keep it off: a connector's badge
-/// and the padding of a frame's title, each beside a note's spot in a pocket where every
-/// spot that covers nothing has something nearer than 8.
+/// A wall that a note's room to breathe does not already keep it off: the padding of a frame's
+/// title, beside a note's spot in a pocket where every spot that covers nothing has something
+/// nearer than 8.
 struct DiagramSceneNotesTightRoomTests {
   private static func note(
     _ id: String,
@@ -19,40 +19,6 @@ struct DiagramSceneNotesTightRoomTests {
     in scene: DiagramScene,
   ) throws -> Rect {
     try #require(Sample.frames(in: scene)[id])
-  }
-
-  @Test
-  func `a note keeps off a connector's badge where every clear spot is crowded`() throws {
-    // A band from y 35 down to the box a at (100, 100), crossed at y 78 by a line whose
-    // badge, at its middle, rises 7.5 above it into the note's spot; every spot in the band
-    // that covers nothing is nearer than 8 to the line or to the shape above.
-    var connector = try Sample.connector("c", from: "l", to: "r")
-    connector.badge = Sample.badge
-    let scene = try Sample.scene(
-      [
-        Sample.box("a", x: 100, y: 100),
-        Sample.box("l", x: -400, y: 58),
-        Sample.box("r", x: 700, y: 58),
-        Sample.shape("above", at: Point(x: -800, y: -965), size: Size(width: 2000, height: 1000)),
-        Sample.shape("left", at: Point(x: -900, y: 100), size: Size(width: 1000, height: 1000)),
-        Sample.shape("right", at: Point(x: 200, y: 100), size: Size(width: 1000, height: 1000)),
-        Sample.shape("below", at: Point(x: 100, y: 140), size: Size(width: 100, height: 1000)),
-      ],
-      connectors: [connector],
-      notes: [Sample.note("n", pinnedTo: "a")],
-    )
-    let note = try Self.note("n", in: scene)
-    let item = try Self.frame(of: "a", in: scene)
-    let badge = try #require(NoteRoomCheck.badges(in: scene).first)
-    let line = try #require(scene.connectors.first?.points)
-    let stackSpot = NoteRoomCheck.stackSpot(of: note.frame, on: item)
-
-    try #require(badge == Rect(x: 183.5, y: 70.5, width: 33, height: 15))
-    try #require(NoteRoomCheck.covers(stackSpot, badge))
-    try #require(!NoteRoomCheck.liesOver(stackSpot, line: line))
-    #expect(!NoteRoomCheck.covers(note.frame, badge))
-    #expect(NoteRoomCheck.coversNothingHard(note, in: scene))
-    #expect(NoteRoomCheck.isBeside(note.frame, item))
   }
 
   @Test

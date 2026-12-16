@@ -19,7 +19,6 @@ extension Sample {
       hasBase: true,
       icon: nil,
       texts: [],
-      badge: nil,
     )
   }
 
@@ -52,7 +51,6 @@ extension Sample {
       label: label.map { frame in
         SceneLabel(frame: frame, cornerRadius: 6, texts: [])
       },
-      badge: nil,
     )
   }
 

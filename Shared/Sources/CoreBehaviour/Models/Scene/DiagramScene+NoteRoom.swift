@@ -4,8 +4,8 @@ import CoreLayout
 
 extension DiagramScene {
   /// The search that finds room for notes among what is drawn. Walls: every shape that holds no
-  /// other shape, every connector's label, every badge and every frame's title as drawn. Cards:
-  /// every note already laid out. Lines: every connector's line and every laid out note's pin.
+  /// other shape, every connector's label and every frame's title as drawn. Cards: every
+  /// note already laid out. Lines: every connector's line and every laid out note's pin.
   /// Borders: every frame that holds shapes. With `cardsAreWalls`, every note's card is a wall
   /// instead of a card, so a clearance keeps off it too. Every figure's card given is a wall.
   static func noteRoom(
@@ -28,13 +28,12 @@ extension DiagramScene {
     let frames = shapes.filter { shape in
       holders.contains(shape.id)
     }.map(\.frame)
-    let badges = shapes.compactMap(\.badge?.frame) + connectors.compactMap(\.badge?.frame)
     let pins = notes.compactMap(\.pin).map { pin in
       [pin.start, pin.end]
     }
 
     let cards = notes.map(\.frame)
-    let walls = boxes + connectors.compactMap(\.label?.frame) + badges + titles
+    let walls = boxes + connectors.compactMap(\.label?.frame) + titles
       + figureCards
     return RoomSearch(
       walls: cardsAreWalls ? walls + cards : walls,

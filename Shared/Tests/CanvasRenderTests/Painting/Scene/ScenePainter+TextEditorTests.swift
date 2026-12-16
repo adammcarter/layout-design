@@ -44,7 +44,6 @@ struct ScenePainterTextEditorTests {
       role: role,
       frame: frame,
       isCentered: isCentered,
-      isStruckThrough: false,
     )
   }
 

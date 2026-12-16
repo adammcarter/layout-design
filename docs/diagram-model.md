@@ -69,22 +69,20 @@ A changed item keeps both versions and names its `ChangedParts`; a figure's titl
 | `ShapePreset` | person, client, service, datastore, queue, external, component, group, rectangle, rounded, ellipse, diamond, text | form, corner radius, icon, fill, outline, preset name |
 | `ConnectorPreset` | sync, async, data, depends, plain | line, heads, preset name |
 | `ConnectorEnds` | end, none, both | which ends have a head |
-| `BadgePreset` | new, changed, removed | the badge, and crossed out for removed |
 | `ColorName` | gray, blue, green, yellow, orange, red, purple | fill and outline colour, on any shape |
 | `FigurePreset` | mermaid | a figure's notation |
 
-Every value a preset writes comes from `Palette`. Reading back, the kind comes from `presetName`; a status or colour needs an exact match, so a restyled item keeps its kind and loses any word it no longer matches.
+Every value a preset writes comes from `Palette`. Reading back, the kind comes from `presetName`; a colour needs an exact match, so a restyled item keeps its kind and loses any word it no longer matches.
 
 ## How colour is saved
 
 A colour is saved only when chosen.
 
-- A kind, a colour word and a status save their colours, so a file draws correctly without presets.
+- A kind and a colour word save their colours, so a file draws correctly without presets.
 - Groups, plain shapes and connectors save none; the app draws them in `CanvasPalette`.
-- A badge always has a colour.
 - A saved colour is drawn as saved, in light and dark, with no dark-mode formula.
 
-`DrawingRules` in CoreBehaviour is the one place where what is drawn differs from what is saved (icons, badges, crossed-out items).
+`DrawingRules` in CoreBehaviour is the one place where what is drawn differs from what is saved (icons).
 
 ## The saved file
 
@@ -93,7 +91,7 @@ A colour is saved only when chosen.
 - The file is the diagram as CoreDiagram holds it: `presetName`, never kind words. An unsaved colour has no key.
 - Only the diagram is saved, no zoom, selection or history.
 - The same diagram always gives the same bytes: keys sorted, pretty-printed, item order kept, empty values left out (no `"figures"` key without figures).
-- Reading is strict: anything unknown, mistyped or breaking a rule is refused with a `DiagramFileError` naming where, such as `figures[0].size`. Nothing is half-opened.
+- Reading is strict: anything unknown, mistyped or breaking a rule is refused with a `DiagramFileError` naming where, such as `figures[0].size`. Nothing is half-opened. The one exception: `badge` and `crossedOut` on a shape or connector are read past, whatever they hold, and never written.
 - Errors never carry file text: a bad id, preset name or notation is `malformed` at its place (`shapes[0].id`); an oddly named unknown field, by its holder.
 
 A program outside the app reaches a file through `CoordinatedDiagramFile` (behind `DiagramFileReading` and `DiagramFileUpdating`), using file coordination. `updateDiagram(at:startingFrom:by:)` reads, changes and writes in one coordination, writing nothing when the change throws or alters nothing. Failures are a `DiagramFileAccessError`; [agent-tool.md](agent-tool.md) has the agent's use.

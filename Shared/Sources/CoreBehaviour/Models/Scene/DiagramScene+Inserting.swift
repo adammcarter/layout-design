@@ -7,7 +7,7 @@ extension DiagramScene {
   /// middle at the point when it covers nothing there and comes no nearer than `Arrangement.boxGap`
   /// to anything it may not cover, else at the spot `RoomSearch` finds nearest that one by its own
   /// measure. What it may not cover is what a note may not (every box that holds nothing, every
-  /// label, badge and group's title), every note's card and every figure's card; what it should not
+  /// label and group's title), every note's card and every figure's card; what it should not
   /// cover is every line and pin and every border of a group. The search looks beside an anchor,
   /// and a point has none, so the anchor stands in: a point the clearance to the left of the spot
   /// it would like, level with its middle. Its pull is part of the search's measure: a spot near it

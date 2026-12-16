@@ -23,8 +23,6 @@ struct LiveDiagramSelectionBoxTests {
           fill: nil,
           outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
           cornerRadius: 12,
-          badge: nil,
-          isCrossedOut: false,
           container: nil,
           position: DiagramPosition(
             point: Point(x: Double(index) * 200, y: 0),

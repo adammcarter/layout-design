@@ -7,8 +7,8 @@ import Testing
 
 /// An arrow drawing itself is painted cut to the part of its route its look says, by length from
 /// its start, with its end head riding the tip of the cut, pointing along the route where the cut
-/// is, and its start head from the first moment; its label and badge are as opaque as its look's
-/// label opacity says. Drawn whole with its label in full, it is painted exactly as it is.
+/// is, and its start head from the first moment; its label is as opaque as its look's label
+/// opacity says. Drawn whole with its label in full, it is painted exactly as it is.
 struct ScenePainterDrawingTests {
   private static func identifier(_ name: String) throws -> ItemIdentifier {
     try ItemIdentifier(validating: name)
@@ -60,7 +60,6 @@ struct ScenePainterDrawingTests {
     hasStartHead: Bool = false,
     hasEndHead: Bool = true,
     label: SceneLabel? = nil,
-    badge: SceneBadge? = nil,
   ) throws -> SceneConnector {
     try SceneConnector(
       id: identifier("c"),
@@ -73,7 +72,6 @@ struct ScenePainterDrawingTests {
         head(at: tip)
       } : nil,
       label: label,
-      badge: badge,
     )
   }
 
@@ -155,11 +153,6 @@ struct ScenePainterDrawingTests {
         cornerRadius: 0,
         texts: [],
       ),
-      badge: SceneBadge(
-        text: "",
-        color: SceneSample.blue,
-        frame: Rect(x: 20, y: 10, width: 20, height: 12),
-      ),
     )
 
     let whole = try Self.painted(arrow, look: Self.drawn(1))
@@ -169,7 +162,7 @@ struct ScenePainterDrawingTests {
   }
 
   @Test(arguments: [(0, 0), (0.5, 128), (1, 255)] as [(Double, Int)])
-  func `an arrow's label and badge are as opaque as its label opacity, its line in full`(
+  func `an arrow's label is as opaque as its label opacity, its line in full`(
     label: Double,
     alpha: Int,
   ) throws {
@@ -180,17 +173,11 @@ struct ScenePainterDrawingTests {
         cornerRadius: 0,
         texts: [],
       ),
-      badge: SceneBadge(
-        text: "",
-        color: SceneSample.blue,
-        frame: Rect(x: 20, y: 40, width: 20, height: 15),
-      ),
     )
 
     let bitmap = try Self.painted(arrow, look: Self.drawn(1, label: label))
 
     #expect(abs(bitmap.pixel(x: 90, y: 14).alpha - alpha) <= 2, "\(bitmap.pixel(x: 90, y: 14))")
-    #expect(abs(bitmap.pixel(x: 30, y: 47).alpha - alpha) <= 2, "\(bitmap.pixel(x: 30, y: 47))")
     #expect(bitmap.pixel(x: 40, y: 30).alpha == 255)
   }
 

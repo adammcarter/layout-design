@@ -44,14 +44,6 @@ enum AgentToolCatalogue {
     """,
   )
 
-  static let status = words(
-    StatusWord.words,
-    """
-    A proposed change: new, changed, or removed (drawn crossed out). existing, or leaving it \
-    out, means none, and is never read back.
-    """,
-  )
-
   /// What a box, group or plain shape is, in words: every field but its id.
   static let nodeFields: [String: Value] = [
     "kind": words(
@@ -68,7 +60,6 @@ enum AgentToolCatalogue {
     ),
     "description": string("A longer note about the item, kept with it."),
     "parent": string("The id of the group the item sits inside."),
-    "status": status,
     "color": words(
       ColorName.allCases.map(\.word),
       "The colour of a plain shape. Boxes and groups take theirs from their kind.",
@@ -91,7 +82,6 @@ enum AgentToolCatalogue {
       "What flows or why, shown on the arrow. Every kind but plain needs one.",
     ),
     "tech": string("The technology, shown under the label, such as HTTPS or Kafka."),
-    "status": status,
     "arrows": words(
       ConnectorEnds.allCases.map(\.word),
       """

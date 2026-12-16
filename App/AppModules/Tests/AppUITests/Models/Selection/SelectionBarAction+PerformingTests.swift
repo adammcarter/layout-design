@@ -59,7 +59,6 @@ struct SelectionBarActionPerformingTests {
     #expect(changed.position == stored.position)
     #expect(changed.size == stored.size)
     #expect(changed.container == stored.container)
-    #expect(changed.badge == stored.badge)
     #expect(live.diagram.notes == inFile.notes)
     #expect(live.diagram.connectors == inFile.connectors)
     #expect(live.diagram.shapes.filter { $0.id.rawValue != name } == inFile.shapes.filter {
@@ -118,78 +117,13 @@ struct SelectionBarActionPerformingTests {
     await stage.end()
   }
 
-  // MARK: Status
-
-  @Test(arguments: [BadgePreset.new, .changed, .removed])
-  func `a status gives the box the preset's badge and leaves its outline as saved`(
-    status: BadgePreset,
-  ) async throws {
-    let inFile = try SelectionStage.placed()
-    let stage = try await DropStage.open(inFile)
-    let live = stage.live
-    let bytes = try stage.saved()
-
-    try await Self.perform(.status(status), on: "oval", in: stage)
-
-    var expected = try SelectionStage.shape("oval", in: inFile)
-    status.apply(to: &expected)
-    let changed = try SelectionStage.shape("oval", in: live.diagram)
-    #expect(stage.undoManager.steps == 1)
-    #expect(changed == expected)
-    #expect(changed.badge != nil)
-    #expect(changed.isCrossedOut == (status == .removed))
-    #expect(try changed.outline == SelectionStage.shape("oval", in: inFile).outline)
-    #expect(live.words(for: .undo) == "Change Status")
-
-    Undo.undo(live)
-    #expect(try stage.saved() == bytes)
-    await stage.end()
-  }
-
-  @Test
-  func `choosing None takes the status away, outline as saved`() async throws {
-    let inFile = try SelectionStage.placed()
-    let stage = try await DropStage.open(inFile)
-    let live = stage.live
-
-    try await Self.perform(.status(nil), on: "api", in: stage)
-
-    let changed = try SelectionStage.shape("api", in: live.diagram)
-    var expected = try SelectionStage.shape("api", in: inFile)
-    BadgePreset.clear(from: &expected)
-    #expect(stage.undoManager.steps == 1)
-    #expect(changed == expected)
-    #expect(changed.badge == nil)
-    #expect(!changed.isCrossedOut)
-    #expect(live.words(for: .undo) == "Change Status")
-    await stage.end()
-  }
-
-  @Test(arguments: [("api", BadgePreset?.some(.changed)), ("oval", nil)])
-  func `choosing the box's own status saves nothing and records nothing`(
-    name: String,
-    status: BadgePreset?,
-  ) async throws {
-    let stage = try await DropStage.open(SelectionStage.placed())
-    let bytes = try stage.saved()
-
-    try await Self.perform(.status(status), on: name, in: stage)
-
-    #expect(stage.undoManager.steps == 0)
-    #expect(!stage.live.canUndo)
-    #expect(try stage.saved() == bytes)
-    await stage.end()
-  }
-
   // MARK: Nothing moves by itself
 
   @Test(arguments: [
     ("api", SelectionBarAction.kind(.datastore)),
     ("oval", .kind(.diamond)),
-    ("api", .status(.new)),
-    ("oval", .status(.removed)),
   ])
-  func `on a diagram never dragged, a new kind or status moves no other box and no note`(
+  func `on a diagram never dragged, a new kind moves no other box and no note`(
     name: String,
     action: SelectionBarAction,
   ) async throws {

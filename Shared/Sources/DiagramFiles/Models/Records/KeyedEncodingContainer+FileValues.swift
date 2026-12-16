@@ -8,14 +8,4 @@ extension KeyedEncodingContainer {
       try encode(text, forKey: key)
     }
   }
-
-  /// Writes true at the key, leaving the key out when the flag is false.
-  mutating func encodeFlag(
-    _ isSet: Bool,
-    forKey key: Key,
-  ) throws {
-    if isSet {
-      try encode(true, forKey: key)
-    }
-  }
 }

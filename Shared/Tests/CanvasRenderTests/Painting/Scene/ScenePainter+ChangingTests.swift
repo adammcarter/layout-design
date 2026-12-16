@@ -31,7 +31,7 @@ struct ScenePainterChangingTests {
     _ words: String,
     at frame: Rect,
   ) -> SceneText {
-    SceneText(text: words, role: .title, frame: frame, isCentered: true, isStruckThrough: false)
+    SceneText(text: words, role: .title, frame: frame, isCentered: true)
   }
 
   /// Box `a`, opaque red, with the words given across its middle.

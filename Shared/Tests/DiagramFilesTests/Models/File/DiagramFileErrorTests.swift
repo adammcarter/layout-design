@@ -95,12 +95,6 @@ struct DiagramFileErrorTests {
       .malformed("shapes[0].cornerRadius")
     },
     Refusal(
-      testDescription: "a crossed-out flag that is a number",
-      data: Sample.fileText(shapes: [Sample.shapeText(#","crossedOut":1"#)]),
-    ) {
-      .malformed("shapes[0].crossedOut")
-    },
-    Refusal(
       testDescription: "a shape with no form",
       data: Sample.fileText(shapes: [Sample.shapeText().replacingOccurrences(
         of: #""form":"rectangle","#,

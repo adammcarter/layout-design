@@ -70,7 +70,7 @@ extension ScenePainter {
     return true
   }
 
-  /// A connector's label and badge at its look, if it has one, as opaque as its label opacity
+  /// A connector's label at its look, if it has one, as opaque as its label opacity
   /// makes it, cross-faded from where and how the scene before drew them if the change altered it.
   @discardableResult
   func paintLabel(

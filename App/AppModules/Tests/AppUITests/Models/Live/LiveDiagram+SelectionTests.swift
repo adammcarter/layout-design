@@ -247,7 +247,7 @@ struct LiveDiagramSelectionTests {
     let stage = try await DropStage.open(SelectionStage.placed())
     let live = stage.live
     try ArrangeStage.select(["oval"], in: live)
-    live.changeStatus(to: .new)
+    live.changeKind(to: .diamond)
     try #require(live.canUndo)
     let changed = try stage.saved()
     _ = try Self.armed(in: stage)
@@ -256,7 +256,7 @@ struct LiveDiagramSelectionTests {
 
     #expect(try stage.saved() == changed)
     #expect(live.session.isLinkArmed)
-    #expect(live.history.undoName == .changeStatus)
+    #expect(live.history.undoName == .changeKind)
     await stage.end()
   }
 

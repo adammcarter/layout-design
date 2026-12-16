@@ -31,7 +31,6 @@ struct LeavingItemsViewSymbolsTests {
           frame: Rect(x: Double(index) * 60 + 10, y: 10, width: 20, height: 20),
         ),
         texts: [],
-        badge: nil,
       )
     }
     var bounds = boxes[0].frame

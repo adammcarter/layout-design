@@ -27,7 +27,6 @@ struct FlagMotionTests {
         hasBase: false,
         icon: nil,
         texts: [],
-        badge: nil,
       ),
     ]
     return SceneSample.scene(shapes ?? [])

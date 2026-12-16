@@ -45,8 +45,6 @@ final class DragStage {
           fill: nil,
           outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
           cornerRadius: 12,
-          badge: nil,
-          isCrossedOut: false,
           container: nil,
           position: places[name].map { point in
             DiagramPosition(point: point, isPlacedByPerson: true)

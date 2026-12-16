@@ -78,8 +78,6 @@ extension ChangedParts {
       || before.fill != after.fill
       || before.outline != after.outline
       || before.cornerRadius != after.cornerRadius
-      || before.badge != after.badge
-      || before.isCrossedOut != after.isCrossedOut
       || before.presetName != after.presetName
   }
 
@@ -90,8 +88,6 @@ extension ChangedParts {
     before.line != after.line
       || before.startHead != after.startHead
       || before.endHead != after.endHead
-      || before.badge != after.badge
-      || before.isCrossedOut != after.isCrossedOut
       || before.presetName != after.presetName
   }
 

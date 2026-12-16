@@ -172,17 +172,4 @@ enum Palette {
       .open
     }
   }
-
-  // MARK: Badges
-
-  static func badge(for preset: BadgePreset) -> DiagramBadge {
-    switch preset {
-    case .new:
-      DiagramBadge(text: "NEW", color: Tint.green.color(opacity: 1))
-    case .changed:
-      DiagramBadge(text: "CHANGED", color: Tint.orange.color(opacity: 1))
-    case .removed:
-      DiagramBadge(text: "REMOVED", color: Tint.red.color(opacity: 1))
-    }
-  }
 }

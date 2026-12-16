@@ -43,7 +43,7 @@ Shared has a core of plain Swift and an edge where Apple code is allowed.
 |---|---|---|
 | `CoreGeometry` | `Point`, `Size`, `Rect`. | nothing |
 | `CoreDiagram` | The diagram's data and rules, and the edits that change it. See [diagram-model.md](diagram-model.md). | CoreGeometry |
-| `CorePresets` | The words (kinds, statuses, colour names) and the plain properties each stands for. | CoreDiagram |
+| `CorePresets` | The words (kinds, colour names) and the plain properties each stands for. | CoreDiagram |
 | `CoreLayout` | Where boxes, notes and routes go (`Arrangement`, `Routing`, `RoomSearch`). Knows nothing about diagrams: it works on boxes and links. | CoreGeometry |
 | `CoreBehaviour` | Select, drag, snap, undo, clipboard and what to draw: `CanvasSession`, `CanvasHistory`, `DiagramScene`, `DrawingRules`. | CoreDiagram, CoreGeometry, CoreLayout |
 | `DiagramFiles` | Reads and writes a `.diagram` file (`DiagramFile`). | CoreDiagram, CoreGeometry, Foundation |
@@ -95,7 +95,7 @@ The agent's tool and the Mac app are two parallel entry points over Shared. They
 - App and Agent each depend on Shared, never on each other. Shared depends on neither.
 - Dependencies point one way, as in the diagrams above. A new module or a new edge between modules is a structural change and is proposed before it is built.
 - The diagram's data has no separate models module. Any module may read a `Diagram`; the only way to change one is `Diagram.applying(_:)` with `DiagramEdit` values.
-- CoreDiagram stays general: shapes, connectors, notes and figures with plain properties. Kinds, statuses and colour words live in CorePresets.
+- CoreDiagram stays general: shapes, connectors, notes and figures with plain properties. Kinds and colour words live in CorePresets.
 - How a value is spelled on disk lives in DiagramFiles, never in the core.
 - `CanvasPalette` repeats the presets' grey tint, which CanvasRender cannot see. Change both together.
 - Folders inside a module go by kind, then by feature, and tests mirror sources.

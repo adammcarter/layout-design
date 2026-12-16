@@ -30,12 +30,6 @@ public struct DiagramShape: Equatable, Hashable, Sendable {
   /// How rounded the corners are.
   public var cornerRadius: Double
 
-  /// The badge shown on the shape, if any.
-  public var badge: DiagramBadge?
-
-  /// Whether the shape is drawn crossed out.
-  public var isCrossedOut: Bool
-
   /// The frame the shape sits inside, if any.
   public var container: ItemIdentifier?
 
@@ -59,8 +53,6 @@ public struct DiagramShape: Equatable, Hashable, Sendable {
     fill: DiagramColor?,
     outline: DiagramStroke,
     cornerRadius: Double,
-    badge: DiagramBadge?,
-    isCrossedOut: Bool,
     container: ItemIdentifier?,
     position: DiagramPosition?,
     size: Size?,
@@ -75,8 +67,6 @@ public struct DiagramShape: Equatable, Hashable, Sendable {
     self.fill = fill
     self.outline = outline
     self.cornerRadius = cornerRadius
-    self.badge = badge
-    self.isCrossedOut = isCrossedOut
     self.container = container
     self.position = position
     self.size = size

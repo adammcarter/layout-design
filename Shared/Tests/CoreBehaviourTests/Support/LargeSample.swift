@@ -199,8 +199,6 @@ enum LargeSample {
       fill: nil,
       outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
       cornerRadius: 12,
-      badge: nil,
-      isCrossedOut: false,
       container: container.map(ItemIdentifier.init(validating:)),
       position: nil,
       size: nil,
@@ -223,8 +221,6 @@ enum LargeSample {
       line: DiagramStroke(color: nil, width: 1, pattern: .solid),
       startHead: nil,
       endHead: .filled,
-      badge: nil,
-      isCrossedOut: false,
       presetName: nil,
     )
   }

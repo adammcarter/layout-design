@@ -23,8 +23,6 @@ struct LiveDiagramTests {
       fill: nil,
       outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
       cornerRadius: 12,
-      badge: nil,
-      isCrossedOut: false,
       container: nil,
       position: DiagramPosition(point: Point(x: x, y: 0), isPlacedByPerson: true),
       size: Size(width: 100, height: 40),

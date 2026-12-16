@@ -85,7 +85,6 @@ enum DiagramReadout {
     fields["tech"] = text(shape.subtitle)
     fields["description"] = text(shape.detail)
     fields["parent"] = shape.container.map { container in .string(container.rawValue) }
-    fields["status"] = BadgePreset(describing: shape).map { status in .string(status.word) }
     fields["color"] = ColorName(describing: shape).map { color in .string(color.word) }
     return .object(fields)
   }
@@ -102,7 +101,6 @@ enum DiagramReadout {
     fields["arrows"] = ConnectorEnds(describing: connector).flatMap { ends -> Value? in
       ends == .end ? nil : .string(ends.word)
     }
-    fields["status"] = BadgePreset(describing: connector).map { status in .string(status.word) }
     return .object(fields)
   }
 

@@ -17,7 +17,6 @@ struct SceneNoteLayoutTests {
           role: .note,
           frame: Rect(x: 21, y: 29, width: 198, height: 15),
           isCentered: false,
-          isStruckThrough: false,
         ),
       ],
     )

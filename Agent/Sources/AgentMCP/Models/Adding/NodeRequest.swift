@@ -15,7 +15,6 @@ struct NodeRequest: Equatable {
   let tech: String
   let details: String
   let parent: String?
-  let status: BadgePreset?
   let color: ColorName?
 
   init(_ fields: [String: Value]) throws(NodeRefusal) {
@@ -27,7 +26,6 @@ struct NodeRequest: Equatable {
 
     do throws(PresetError) {
       preset = try ShapePreset(word: fields["kind"]?.stringValue ?? "")
-      status = try fields["status"]?.stringValue.flatMap(StatusWord.badge(for:))
       color = try fields["color"]?.stringValue.map(ColorName.init(word:))
     } catch {
       throw .unknownWord(error)
@@ -46,7 +44,7 @@ struct NodeRequest: Equatable {
     return try ItemIdentifier(validating: identifier)
   }
 
-  /// The shape the node stands for, in its kind's look, with its status and colour.
+  /// The shape the node stands for, in its kind's look, with its colour.
   func makeShape(id: ItemIdentifier) throws(DiagramError) -> DiagramShape {
     var container: ItemIdentifier?
     if let parent {
@@ -60,7 +58,6 @@ struct NodeRequest: Equatable {
       detail: details,
       container: container,
     )
-    StatusWord.apply(status, to: &shape)
     color?.apply(to: &shape)
     return shape
   }

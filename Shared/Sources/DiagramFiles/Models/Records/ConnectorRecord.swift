@@ -1,7 +1,6 @@
 import CoreDiagram
 
-/// A connector as the file spells it. Empty text, absent values and a false crossed-out
-/// flag are left out.
+/// A connector as the file spells it. Empty text and absent values are left out.
 struct ConnectorRecord: Codable {
   private enum CodingKeys: String, CodingKey, CaseIterable {
     case id
@@ -12,10 +11,11 @@ struct ConnectorRecord: Codable {
     case line
     case startHead
     case endHead
-    case badge
-    case crossedOut
     case presetName
   }
+
+  /// Fields an older file may still carry, read past and never written.
+  private static let ignoredFields: Set<String> = ["badge", "crossedOut"]
 
   let connector: DiagramConnector
 
@@ -24,7 +24,7 @@ struct ConnectorRecord: Codable {
   }
 
   init(from decoder: any Decoder) throws {
-    try decoder.rejectUnknownFields(besides: CodingKeys.self)
+    try decoder.rejectUnknownFields(besides: CodingKeys.self, ignoring: Self.ignoredFields)
     let values = try decoder.container(keyedBy: CodingKeys.self)
 
     connector = try DiagramConnector(
@@ -42,8 +42,6 @@ struct ConnectorRecord: Codable {
         forKey: .endHead,
         reading: ConnectorHead.init(fileWord:),
       ),
-      badge: values.decodeIfPresent(BadgeRecord.self, forKey: .badge)?.badge,
-      isCrossedOut: values.decodeIfPresent(Bool.self, forKey: .crossedOut) ?? false,
       presetName: values.decodePresetNameIfPresent(forKey: .presetName),
     )
   }
@@ -58,8 +56,6 @@ struct ConnectorRecord: Codable {
     try values.encode(StrokeRecord(connector.line), forKey: .line)
     try values.encodeIfPresent(connector.startHead?.fileWord, forKey: .startHead)
     try values.encodeIfPresent(connector.endHead?.fileWord, forKey: .endHead)
-    try values.encodeIfPresent(connector.badge.map(BadgeRecord.init), forKey: .badge)
-    try values.encodeFlag(connector.isCrossedOut, forKey: .crossedOut)
     try values.encodeIfPresent(connector.presetName?.rawValue, forKey: .presetName)
   }
 }

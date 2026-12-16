@@ -60,7 +60,7 @@ File ▸ Export as PNG… (`fileExporter`) follows Share in its section (`Export
 
 ## Edit bar
 
-A glass capsule, bottom middle, clear of the zoom pill (`SelectionBarPosition`). It shows whenever something is selected, except during a text edit or an armed link, and dims during a drag. `SelectionBarControls` picks its controls: Kind for one kind box or plain shape, Status for shapes and arrows, then Add a note, Connect and Delete as they apply. A selected figure counts, so a box with a figure is not a box alone. New controls join as `SelectionBarItem` cases. It fades, or appears at once under Reduce Motion.
+A glass capsule, bottom middle, clear of the zoom pill (`SelectionBarPosition`). It shows whenever something is selected, except during a text edit or an armed link, and dims during a drag. `SelectionBarControls` picks its controls: Kind for one kind box or plain shape, then Add a note, Connect and Delete as they apply. A selected figure counts, so a box with a figure is not a box alone. New controls join as `SelectionBarItem` cases. It fades, or appears at once under Reduce Motion.
 
 ## Rules that must hold
 

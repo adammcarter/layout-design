@@ -4,10 +4,10 @@ import CoreGeometry
 import Testing
 
 /// Shapes and connectors of the stored diagram changed to another look, as the selection bar's
-/// Kind and Status do, saved in one batch with the pins that keep everything else where it was
+/// Kind does, saved in one batch with the pins that keep everything else where it was
 /// drawn.
 struct CanvasSessionChangingTests {
-  /// The named shape of the diagram, given an ellipse's form, an icon and a badge.
+  /// The named shape of the diagram, given an ellipse's form and an icon.
   private static func restyled(
     _ name: String,
     in diagram: Diagram,
@@ -15,7 +15,6 @@ struct CanvasSessionChangingTests {
     var shape = try #require(diagram.shapes.first { $0.id.rawValue == name })
     shape.form = .ellipse
     shape.icon = .cylinder
-    shape.badge = Sample.badge
     return shape
   }
 
@@ -123,7 +122,7 @@ struct CanvasSessionChangingTests {
     let changedB = try Self.restyled("b", in: diagram)
     let unchangedA = try #require(diagram.shapes.first { $0.id.rawValue == "a" })
     var arrow = try #require(diagram.connectors.first)
-    arrow.badge = Sample.badge
+    arrow.line.pattern = .dotted
 
     let edits = CanvasSession().changes(
       shapes: [unchangedA, changedB],

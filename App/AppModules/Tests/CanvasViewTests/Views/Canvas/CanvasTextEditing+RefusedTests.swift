@@ -27,8 +27,6 @@ struct CanvasTextEditingRefusedTests {
           fill: nil,
           outline: DiagramStroke(color: nil, width: 0, pattern: .solid),
           cornerRadius: 0,
-          badge: nil,
-          isCrossedOut: false,
           container: nil,
           position: DiagramPosition(point: Point(x: 300, y: 450), isPlacedByPerson: true),
           size: nil,

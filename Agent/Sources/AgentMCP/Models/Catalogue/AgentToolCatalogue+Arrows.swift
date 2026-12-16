@@ -25,9 +25,8 @@ extension AgentToolCatalogue {
     title: "Change an arrow",
     description: """
     Changes one arrow: only the fields given change, and its id never does, even when its \
-    ends change. A new kind keeps the label, tech and status and takes that kind's \
-    arrowheads. Every kind but plain needs a label; only plain takes arrows. status existing \
-    takes its badge away. It answers with the id it changed.
+    ends change. A new kind keeps the label and tech and takes that kind's arrowheads. \
+    Every kind but plain needs a label; only plain takes arrows. It answers with the id it changed.
     """,
     inputSchema: schema(
       properties: edgeFields.merging([

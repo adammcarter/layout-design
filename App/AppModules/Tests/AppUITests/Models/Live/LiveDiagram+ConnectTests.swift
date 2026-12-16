@@ -257,8 +257,7 @@ struct LiveDiagramConnectTests {
     case .insert:
       live.insert(.service, visibleArea: nil)
       live.textEdit(.cancelled)
-    case .bringToFront, .sendToBack, .align, .distribute, .tidyUp, .group, .ungroup, .changeKind,
-         .changeStatus:
+    case .bringToFront, .sendToBack, .align, .distribute, .tidyUp, .group, .ungroup, .changeKind:
       try await SelectionStage.take(name, in: live)
     case .outsideChange:
       Issue.record("An outside change is not a step the window takes")
@@ -281,7 +280,6 @@ struct LiveDiagramConnectTests {
       .distribute,
       .group,
       .changeKind,
-      .changeStatus,
     ],
   )
   func `redo gives exactly the bytes the step saved, for a move, a resize and a connect`(

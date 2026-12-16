@@ -73,10 +73,10 @@ struct AgentToolRunnerSetDiagramTests {
     "title": "Plan",
     "direction": "right",
     "nodes": [
-      ["kind": "service", "name": "API", "tech": "Swift", "parent": "backend", "status": "new"],
+      ["kind": "service", "name": "API", "tech": "Swift", "parent": "backend"],
       ["kind": "group", "name": "Backend"],
       ["kind": "datastore", "name": "Orders DB", "description": "Every order"],
-      ["kind": "diamond", "name": "Paid?", "color": "orange", "status": "existing"],
+      ["kind": "diamond", "name": "Paid?", "color": "orange"],
     ],
     "edges": [
       ["from": "api", "to": "orders-db", "kind": "data", "label": "rows", "tech": "SQL"],
@@ -104,10 +104,7 @@ struct AgentToolRunnerSetDiagramTests {
       "title": "Plan",
       "direction": "right",
       "nodes": [
-        [
-          "id": "api", "kind": "service", "name": "API", "tech": "Swift", "parent": "backend",
-          "status": "new",
-        ],
+        ["id": "api", "kind": "service", "name": "API", "tech": "Swift", "parent": "backend"],
         ["id": "backend", "kind": "group", "name": "Backend"],
         ["id": "orders-db", "kind": "datastore", "name": "Orders DB", "description": "Every order"],
         ["id": "paid", "kind": "diamond", "name": "Paid?", "color": "orange"],

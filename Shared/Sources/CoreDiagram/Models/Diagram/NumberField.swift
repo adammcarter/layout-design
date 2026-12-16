@@ -12,9 +12,6 @@ public enum NumberField: Equatable, Hashable, Sendable {
   /// A shape's corner radius.
   case cornerRadius
 
-  /// A shape's or connector's badge colour.
-  case badgeColor
-
   /// A connector's line colour.
   case lineColor
 

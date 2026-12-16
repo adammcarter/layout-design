@@ -117,8 +117,6 @@ struct CanvasPalette {
          .frameTitle,
          .connectorSubtitle:
       ink(opacity: 0.5)
-    case .badge:
-      CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1)
     case .note:
       noteInk
     }

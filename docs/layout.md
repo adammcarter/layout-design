@@ -45,7 +45,7 @@ Unjoined new shapes land as one block per holder (`LandingBlock`): ⌈√n⌉ co
 
 **Figures** (`DiagramScene+Figures`). An unplaced figure is parked like a free note, in a row under everything drawn, placed figures included. Routing ignores figures, like note cards; notes with no place keep off a placed figure's card.
 
-**Notes** (`DiagramScene+NoteRoom`, `RoomSearch`). A note pinned to nothing is parked under everything. A pinned note with no place keeps its default spot just above its item when clear, else takes the cheapest spot beside it. Costs compare in tiers: covering a wall (box, label, badge, frame title, card), then a pin through a wall, then covering a line or border, then crowding, then distance.
+**Notes** (`DiagramScene+NoteRoom`, `RoomSearch`). A note pinned to nothing is parked under everything. A pinned note with no place keeps its default spot just above its item when clear, else takes the cheapest spot beside it. Costs compare in tiers: covering a wall (box, label, frame title, card), then a pin through a wall, then covering a line or border, then crowding, then distance.
 
 ## Nothing moves by itself
 
@@ -82,7 +82,7 @@ An item with no saved place is placed again on every build, so the window saves 
 - An item inserted deep inside a card or box wider than the search reaches lands on it.
 - On grouped diagrams of twenty or more boxes, crossings and labels over lines can exceed the reference; pinned in `ArrangementGroupedSamplesTests` and `RoutingGroupedSamplesTests`.
 - Moving routes apart ignores open groups.
-- A badge after a label gets no room; group titles are not kept clear of arrows.
+- Group titles are not kept clear of arrows.
 - The note search treats a pin as ending on the item's rectangle, not an ellipse's or diamond's outline.
 - A new frame's new shapes are not arranged as a group.
 - Neither layout nor Tidy Up reads the saved `isPlacedByPerson`.

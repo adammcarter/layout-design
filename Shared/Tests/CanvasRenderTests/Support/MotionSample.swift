@@ -26,8 +26,6 @@ enum MotionSample {
       fill: nil,
       outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
       cornerRadius: 12,
-      badge: nil,
-      isCrossedOut: false,
       container: nil,
       position: DiagramPosition(point: point, isPlacedByPerson: true),
       size: Size(width: 100, height: 40),
@@ -49,8 +47,6 @@ enum MotionSample {
       line: DiagramStroke(color: nil, width: 1, pattern: .solid),
       startHead: nil,
       endHead: .filled,
-      badge: nil,
-      isCrossedOut: false,
       presetName: nil,
     )
   }

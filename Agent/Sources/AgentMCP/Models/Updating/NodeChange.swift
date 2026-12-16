@@ -14,8 +14,6 @@ struct NodeChange: Equatable {
   /// The new group: nil when not given, `.some(nil)` to take the item out of its group.
   let parent: ItemIdentifier??
 
-  /// The new badge: nil when not given, `.some(nil)` for existing, which is none.
-  let status: BadgePreset??
   let color: ColorName?
 
   init(_ arguments: ToolArguments) throws(AgentToolError) {
@@ -26,7 +24,6 @@ struct NodeChange: Equatable {
 
     do throws(PresetError) {
       preset = try arguments.string("kind").map(ShapePreset.init(word:))
-      status = try arguments.string("status").map(StatusWord.badge(for:))
       color = try arguments.string("color").map(ColorName.init(word:))
     } catch {
       throw .nodeRefused(.unknownWord(error))
@@ -54,9 +51,6 @@ struct NodeChange: Equatable {
     }
     if let parent {
       shape.container = parent
-    }
-    if let status {
-      StatusWord.apply(status, to: &shape)
     }
 
     let kind = DiagramReadout.preset(of: shape)

@@ -48,11 +48,6 @@ enum NoteRoomCheck {
     }.map(\.frame)
   }
 
-  /// Every shape's badge and every connector's badge.
-  static func badges(in scene: DiagramScene) -> [Rect] {
-    scene.shapes.compactMap(\.badge?.frame) + scene.connectors.compactMap(\.badge?.frame)
-  }
-
   /// Whether the pin runs through the rectangle's inside.
   static func runs(
     _ pin: ScenePin,
@@ -103,14 +98,14 @@ enum NoteRoomCheck {
     }
   }
 
-  /// Whether the note's card covers no box, label, badge or title, and none of the other
+  /// Whether the note's card covers no box, label or title, and none of the other
   /// cards, a parked one included.
   static func coversNothingHard(
     _ note: SceneNote,
     in scene: DiagramScene,
   ) -> Bool {
     let cards = scene.notes.filter { $0.id != note.id }.map(\.frame)
-    let walls = boxes(in: scene) + labels(in: scene) + badges(in: scene) + titles(in: scene)
+    let walls = boxes(in: scene) + labels(in: scene) + titles(in: scene)
       + cards
     return !walls.contains { wall in
       covers(note.frame, wall)

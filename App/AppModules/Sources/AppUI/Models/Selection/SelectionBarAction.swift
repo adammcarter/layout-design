@@ -8,9 +8,6 @@ enum SelectionBarAction: Hashable {
   /// Makes the one selected box the kind or shape.
   case kind(ShapePreset)
 
-  /// Gives every selected shape and arrow the status, or none.
-  case status(BadgePreset?)
-
   /// Adds a note on the one selected shape or arrow, as Insert ▸ Note does.
   case addNote
 
@@ -20,19 +17,14 @@ enum SelectionBarAction: Hashable {
   /// Deletes the selection, as the Delete key does.
   case delete
 
-  /// The bar's buttons after its two menus, in order.
+  /// The bar's buttons after its menu, in order.
   static let buttons: [Self] = [.addNote, .connect, .delete]
-
-  /// The Status menu's symbol.
-  static let statusSymbol = "circle.lefthalf.filled"
 
   /// The control's tooltip.
   var help: String {
     switch self {
     case .kind:
       "Kind"
-    case .status:
-      "Status"
     case .addNote:
       "Add a note"
     case .connect:
@@ -45,7 +37,7 @@ enum SelectionBarAction: Hashable {
   /// The button's symbol; none for a menu's item.
   var symbolName: String? {
     switch self {
-    case .kind, .status:
+    case .kind:
       nil
     case .addNote:
       "note.text.badge.plus"
@@ -58,7 +50,7 @@ enum SelectionBarAction: Hashable {
 
   /// Carries the action out on the window's diagram, holding the canvas where it is first. Add a
   /// note is Insert ▸ Note's own; Connect arms an arrow at the slop a press is given at the
-  /// canvas's zoom. Kind, Status and Connect are ignored unless the bar offers them and can be
+  /// canvas's zoom. Kind and Connect are ignored unless the bar offers them and can be
   /// used; Add a note and Delete wait while the window is busy, as their menu twins do.
   @MainActor
   func perform(
@@ -69,8 +61,6 @@ enum SelectionBarAction: Hashable {
     switch self {
     case let .kind(kind):
       live.changeKind(to: kind)
-    case let .status(status):
-      live.changeStatus(to: status)
     case .addNote:
       InsertItem.note.perform(in: live, zoom: zoom)
     case .connect:

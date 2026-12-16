@@ -2,7 +2,7 @@ import CoreBehaviour
 import CoreDiagram
 
 /// The arrows a change added that draw themselves, from their start to their end, and what waits
-/// for their lines to be whole: their labels and badges, and the notes pinned to them. An arrow
+/// for their lines to be whole: their labels, and the notes pinned to them. An arrow
 /// draws when the scene after draws it and it arrives or the difference lists it as added. A note
 /// waits when it arrives and the difference lists it, added or changed, as pinned to such an
 /// arrow; every other arriving note grows in on the arrive beat.
@@ -10,7 +10,7 @@ struct DrawingArrows: Sendable {
   /// The connectors that draw themselves.
   let arrows: Set<ItemIdentifier>
 
-  /// Whether any of them has a label or a badge to fade in once its line is whole.
+  /// Whether any of them has a label to fade in once its line is whole.
   let hasLabels: Bool
 
   /// The notes pinned to them, which arrive once their lines are whole.
@@ -33,7 +33,7 @@ struct DrawingArrows: Sendable {
 
     self.arrows = arrows
     hasLabels = drawing.contains { connector in
-      connector.label != nil || connector.badge != nil
+      connector.label != nil
     }
     self.notes = Set(notes.map(\.id))
   }
@@ -49,7 +49,7 @@ struct DrawingArrows: Sendable {
     )
   }
 
-  /// When their labels and badges fade in: once their lines are whole.
+  /// When their labels fade in: once their lines are whole.
   func labelling(after draw: MotionBeat) -> MotionBeat {
     MotionBeat(
       from: draw.end,
