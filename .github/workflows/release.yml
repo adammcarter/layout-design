@@ -1,0 +1,184 @@
+# Builds and packages Layout Design, and publishes a GitHub release for a version tag.
+#
+# A push of a tag vX.Y.Z publishes LayoutDesign.zip as the release vX.Y.Z; the tag must equal
+# "v" + the app's MARKETING_VERSION. Run by hand (workflow_dispatch), it builds and packages the
+# same way and keeps LayoutDesign.zip as a workflow artifact, publishing nothing.
+#
+# The tests run in their own job beside the build and report without holding the release back:
+# some canvas animation and layout tests fail only on the runner's virtual display. The release
+# gate is the full test run in Xcode (docs/building-and-testing.md).
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (reports only)
+    runs-on: xcode-27
+    timeout-minutes: 60
+    continue-on-error: true
+    env:
+      DERIVED_DATA: build/DerivedData
+      SIGNING: CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_27.2.app
+          xcodebuild -version
+
+      - name: Pin the packages to the versions in Agent/Package.resolved
+        run: |
+          mkdir -p LayoutDesign.xcworkspace/xcshareddata/swiftpm
+          cp Agent/Package.resolved LayoutDesign.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+      - name: Test
+        timeout-minutes: 40
+        # Not in parallel: on the runner's 3 cores, the CoordinatedDiagramFile deadline tests
+        # run side by side hang, while one at a time they pass.
+        run: |
+          # shellcheck disable=SC2086
+          xcodebuild test \
+            -workspace LayoutDesign.xcworkspace \
+            -scheme LayoutDesign \
+            -destination 'platform=macOS' \
+            -derivedDataPath "$DERIVED_DATA" \
+            -resultBundlePath build/Tests.xcresult \
+            -parallel-testing-enabled NO \
+            $SIGNING
+
+      - name: Summarise the tests
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -d build/Tests.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path build/Tests.xcresult
+          fi
+
+      - name: Keep the test results
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: Tests.xcresult
+          path: build/Tests.xcresult
+          retention-days: 7
+
+  build:
+    name: Build and package
+    runs-on: xcode-27
+    timeout-minutes: 120
+    env:
+      DERIVED_DATA: build/DerivedData
+      PRODUCTS: build/DerivedData/Build/Products/Release
+      SIGNING: CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_27.2.app
+          xcodebuild -version
+
+      - name: Pin the packages to the versions in Agent/Package.resolved
+        run: |
+          mkdir -p LayoutDesign.xcworkspace/xcshareddata/swiftpm
+          cp Agent/Package.resolved LayoutDesign.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+      - name: Build the app and the tool for release
+        run: |
+          # shellcheck disable=SC2086
+          xcodebuild build \
+            -workspace LayoutDesign.xcworkspace \
+            -scheme LayoutDesign \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath "$DERIVED_DATA" \
+            $SIGNING
+
+      - name: Read the version
+        id: version
+        run: |
+          version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PRODUCTS/LayoutDesign.app/Contents/Info.plist")"
+          echo "The app's version: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check the tag names the app's version
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        env:
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "The tag $TAG does not name the app's version, v$VERSION" >&2
+            exit 1
+          fi
+
+      - name: Package
+        run: |
+          scripts/package-app \
+            --app "$PRODUCTS/LayoutDesign.app" \
+            --canvas "$PRODUCTS/canvas" \
+            --skills Agent/Plugin/skills \
+            --identity - \
+            --output build/Package
+          ditto -c -k --keepParent build/Package/LayoutDesign.app build/LayoutDesign.zip
+          shasum -a 256 build/LayoutDesign.zip
+
+      - name: Keep LayoutDesign.zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: LayoutDesign
+          path: build/LayoutDesign.zip
+          if-no-files-found: error
+
+  publish:
+    name: Publish the release
+    needs: build
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch LayoutDesign.zip
+        uses: actions/download-artifact@v8
+        with:
+          name: LayoutDesign
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          cat > notes.md <<'EOF'
+          Layout Design for macOS 27, with the agent's `canvas` tool and the Agent Skills inside the app.
+
+          The app is not yet notarised, so download it with `curl` (not a browser) and put it in `/Applications`:
+
+          ```sh
+          curl -fL -o /tmp/LayoutDesign.zip https://github.com/adammcarter/layout-design/releases/latest/download/LayoutDesign.zip
+          ditto -x -k /tmp/LayoutDesign.zip /Applications
+          ```
+
+          Then wire it into your agent as the [README](https://github.com/adammcarter/layout-design#readme) says.
+          EOF
+          gh release create "$TAG" LayoutDesign.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "Layout Design $VERSION" \
+            --notes-file notes.md

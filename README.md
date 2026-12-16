@@ -6,7 +6,16 @@ Every agent gets the same two things: the `canvas` tool, an MCP server on stdio,
 
 ## Install the app
 
-Install Layout Design in `/Applications`. The tool comes inside it, at `/Applications/LayoutDesign.app/Contents/Helpers/canvas`.
+Download `LayoutDesign.zip` from the latest release and put the app in `/Applications`:
+
+```sh
+curl -fL -o /tmp/LayoutDesign.zip https://github.com/adammcarter/layout-design/releases/latest/download/LayoutDesign.zip
+ditto -x -k /tmp/LayoutDesign.zip /Applications
+```
+
+The app is not yet notarised: it is signed ad hoc, so download it with `curl` as above, not with a browser, which marks it as quarantined and macOS then refuses to open it. Needs macOS 27.
+
+The tool comes inside the app, at `/Applications/LayoutDesign.app/Contents/Helpers/canvas`, and the skills at `/Applications/LayoutDesign.app/Contents/Resources/skills/`.
 
 ## Claude Code
 
@@ -37,11 +46,11 @@ Add the tool to `opencode.json`, in the project or in `~/.config/opencode/`:
 }
 ```
 
-Then give it the skills: from a clone of this repository, copy the skill folders into `~/.config/opencode/skills/` (or a project's `.opencode/skills/`):
+Then give it the skills: copy the skill folders from the app into `~/.config/opencode/skills/` (or a project's `.opencode/skills/`):
 
 ```sh
 mkdir -p ~/.config/opencode/skills
-cp -R Agent/Plugin/skills/* ~/.config/opencode/skills/
+cp -R /Applications/LayoutDesign.app/Contents/Resources/skills/* ~/.config/opencode/skills/
 ```
 
 OpenCode does not get the hook or the watcher yet. Your edits still reach it, in the answer of its next canvas call and through `get_changes`.
