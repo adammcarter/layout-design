@@ -9,7 +9,8 @@
 # is made. It builds nothing: building stays in Xcode.
 #
 # Then it checks the copy: the signature, one Mermaid bundle, every skill folder with its
-# SKILL.md, the helper's version against the app's, and that the helper answers MCP and draws a Mermaid block from inside the app.
+# SKILL.md, the helper's version against the app's, and that the helper answers MCP and draws
+# a Mermaid block from inside the app.
 
 set -euo pipefail
 
