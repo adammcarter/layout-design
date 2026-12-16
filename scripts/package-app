@@ -1,14 +1,15 @@
 #!/bin/bash
 # Packages a release of the Mac app with the agent's tool inside it.
 #
-# Takes an app and a canvas that Xcode built, and writes to the output folder a copy of the
-# app with the tool at Contents/Helpers/canvas, signed: the helper first, with the hardened
+# Takes an app and a canvas that Xcode built, and the Agent Skills folders, and writes to the
+# output folder a copy of the app with the tool at Contents/Helpers/canvas and the skills at
+# Contents/Resources/skills, signed: the helper first, with the hardened
 # runtime and no entitlements (so no sandbox), then the app, keeping its own entitlements.
 # The helper uses the app's own Contents/Resources/Shared_MermaidRender.bundle; no second copy
 # is made. It builds nothing: building stays in Xcode.
 #
-# Then it checks the copy: the signature, one Mermaid bundle, the helper's version against the
-# app's, and that the helper answers MCP and draws a Mermaid block from inside the app.
+# Then it checks the copy: the signature, one Mermaid bundle, every skill folder with its
+# SKILL.md, the helper's version against the app's, and that the helper answers MCP and draws a Mermaid block from inside the app.
 
 set -euo pipefail
 
@@ -19,10 +20,12 @@ readonly expected_tools=14
 
 usage() {
   cat <<'EOF'
-Usage: scripts/package-app --app PATH --canvas PATH --identity IDENTITY --output FOLDER
+Usage: scripts/package-app --app PATH --canvas PATH --skills FOLDER --identity IDENTITY
+                           --output FOLDER
 
   --app       LayoutDesign.app as Xcode built it
   --canvas    the canvas program as Xcode built it
+  --skills    the Agent Skills folders, one per skill (Agent/Plugin/skills)
   --identity  the signing identity; "-" signs ad hoc, for development
   --output    the folder the packaged app is written to; it must not hold one already
 EOF
@@ -41,6 +44,7 @@ take() {
 
 app=""
 canvas=""
+skills=""
 identity=""
 output=""
 value=""
@@ -48,6 +52,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --app) take "$@"; app="$value"; shift 2 ;;
     --canvas) take "$@"; canvas="$value"; shift 2 ;;
+    --skills) take "$@"; skills="$value"; shift 2 ;;
     --identity) take "$@"; identity="$value"; shift 2 ;;
     --output) take "$@"; output="$value"; shift 2 ;;
     -h | --help) usage; exit 0 ;;
@@ -57,6 +62,7 @@ done
 
 [[ -n "$app" ]] || { usage >&2; fail "give the built app with --app"; }
 [[ -n "$canvas" ]] || { usage >&2; fail "give the built canvas with --canvas"; }
+[[ -n "$skills" ]] || { usage >&2; fail "give the skills folder with --skills"; }
 [[ -n "$identity" ]] || { usage >&2; fail "give a signing identity with --identity (- for ad hoc)"; }
 [[ -n "$output" ]] || { usage >&2; fail "give an output folder with --output"; }
 
@@ -65,6 +71,15 @@ done
 [[ -d "$app/Contents/Resources/$library" ]] ||
   fail "the app has no $library in Contents/Resources; build it again in Xcode"
 [[ ! -e "$app/Contents/Helpers" ]] || fail "the app at $app already has a Contents/Helpers folder"
+[[ ! -e "$app/Contents/Resources/skills" ]] ||
+  fail "the app at $app already has a Contents/Resources/skills folder"
+[[ -d "$skills" ]] || fail "no skills folder at $skills"
+skill_count=0
+for skill in "$skills"/*/; do
+  [[ -f "$skill/SKILL.md" ]] || fail "the skill folder $skill has no SKILL.md"
+  skill_count=$((skill_count + 1))
+done
+[[ "$skill_count" -gt 0 ]] || fail "the skills folder $skills holds no skill folders"
 
 mkdir -p "$output"
 output="$(cd "$output" && pwd -P)"
@@ -89,10 +104,11 @@ if [[ "$identity" == "-" ]]; then
   timestamp=(--timestamp=none)
 fi
 
-echo "==> Copying the app and the tool"
+echo "==> Copying the app, the tool and the skills"
 ditto "$app" "$packaged"
 mkdir -p "$packaged/Contents/Helpers"
 ditto "$canvas" "$packaged/Contents/Helpers/canvas"
+ditto "$skills" "$packaged/Contents/Resources/skills"
 
 echo "==> Signing"
 codesign -d --entitlements - --xml "$app" >"$work/app.entitlements" 2>/dev/null
@@ -131,6 +147,17 @@ tool_version="$("$packaged/Contents/Helpers/canvas" --version)"
 [[ "$tool_version" == "$app_version" ]] ||
   fail "canvas --version says $tool_version, the app's version is $app_version"
 echo "canvas --version: $tool_version, the app's version: $app_version"
+
+diff -r "$skills" "$packaged/Contents/Resources/skills" >/dev/null ||
+  fail "the packaged skills differ from $skills"
+packaged_skills=0
+for skill in "$packaged"/Contents/Resources/skills/*/; do
+  [[ -f "$skill/SKILL.md" ]] || fail "the packaged skill $(basename "$skill") has no SKILL.md"
+  packaged_skills=$((packaged_skills + 1))
+done
+[[ "$packaged_skills" == "$skill_count" ]] ||
+  fail "the app holds $packaged_skills skills, not $skill_count"
+echo "skills: $packaged_skills folders, each with its SKILL.md"
 
 # canvas mcp, spoken to over pipes in a fresh project, showing nothing.
 project="$work/project"

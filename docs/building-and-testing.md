@@ -17,7 +17,7 @@ Everything is built and tested through Xcode, driven by the Xcode MCP tools. One
 1. Open `LayoutDesign.xcworkspace` with `XcodeOpenWorkspace`, and make `LayoutDesign` the active scheme.
 2. Build with `BuildProject`; test with `RunAllTests` or `RunSomeTests`; list tests with `GetTestList`.
 
-Never open a package folder on its own, and never run `swift build`, `swift test` or `xcodebuild` in the shell.
+Never open a package folder on its own, and never run `swift build`, `swift test` or `xcodebuild` in the shell. The one place `xcodebuild` runs is the release workflow on GitHub's own runners (see Packaging a release).
 
 ## The scheme rule
 
@@ -69,22 +69,48 @@ The exact versions, with what they pull in, are recorded in `Agent/Package.resol
 
 ## Packaging a release
 
-`scripts/package-app` puts the agent's tool inside an app Xcode built. It builds nothing.
+`scripts/package-app` puts the agent's tool and the skills inside an app Xcode built. It builds nothing.
 
 ```text
   scripts/package-app --app <built LayoutDesign.app> --canvas <built canvas> \
+                      --skills Agent/Plugin/skills \
                       --identity <signing identity, or - for ad hoc> --output <folder>
 
   <folder>/LayoutDesign.app/Contents/
   ├─ MacOS/LayoutDesign
   ├─ Helpers/canvas                         hardened runtime, no entitlements
-  └─ Resources/Shared_MermaidRender.bundle  the one copy, used by the app and canvas
+  ├─ Resources/Shared_MermaidRender.bundle  the one copy, used by the app and canvas
+  └─ Resources/skills/<skill>/SKILL.md      the Agent Skills, as in Agent/Plugin/skills
 ```
 
-- It copies the app with `ditto`, adds `Helpers/canvas`, signs other code in `MacOS` and `Frameworks`, then the helper (identifier `com.adammcarter.LayoutDesign.canvas`), then the app with the entitlements read from the built app.
-- It refuses an output folder that already holds the app, or one under `/Applications`, `/System` or `/Library`.
-- It then checks the copy: `codesign --verify --deep --strict`, no sandbox entitlement on the helper, one Mermaid bundle, `canvas --version` equal to the app's `CFBundleShortVersionString`, and `canvas mcp` answering `initialize` and listing 14 tools and drawing a Mermaid block in a temporary project. Any failure stops it with a sentence.
-- The app's `MARKETING_VERSION` is the version; `AgentMCPServer.version` is set to the same string. `BuiltAppTests` also runs the built `canvas --version` from the products folder and compares it.
+- It copies the app with `ditto`, adds `Helpers/canvas` and `Resources/skills`, signs other code in `MacOS` and `Frameworks`, then the helper (identifier `com.adammcarter.LayoutDesign.canvas`), then the app with the entitlements read from the built app.
+- It refuses a skills folder with a skill that has no `SKILL.md`, a built app that already has `Helpers` or `Resources/skills`, an output folder that already holds the app, or one under `/Applications`, `/System` or `/Library`.
+- It then checks the copy: `codesign --verify --deep --strict`, no sandbox entitlement on the helper, one Mermaid bundle, the skills the same as the source with a `SKILL.md` in every folder, `canvas --version` equal to the app's `CFBundleShortVersionString`, and `canvas mcp` answering `initialize` and listing 14 tools and drawing a Mermaid block in a temporary project. Any failure stops it with a sentence.
+- The app's `MARKETING_VERSION` is the version; `AgentMCPServer.version` is set to the same string, and the Claude Code plugin's `Agent/Plugin/.claude-plugin/plugin.json` carries it too. `BuiltAppTests` also runs the built `canvas --version` from the products folder and compares it.
+
+### The release workflow
+
+`.github/workflows/release.yml` runs on GitHub's `xcode-27` runner with Xcode 27.2, and is the only place `xcodebuild` runs.
+
+```text
+  build job (contents: read)                         publish job (contents: write, tags only)
+  ├─ pin packages from Agent/Package.resolved        ├─ fetch LayoutDesign.zip
+  ├─ xcodebuild test, scheme LayoutDesign            └─ gh release create vX.Y.Z LayoutDesign.zip
+  ├─ xcodebuild build Release, signed ad hoc
+  ├─ tag = "v" + CFBundleShortVersionString (tags only)
+  ├─ scripts/package-app --identity -
+  └─ ditto -c -k --keepParent → LayoutDesign.zip (workflow artifact)
+```
+
+- A push of a tag `vX.Y.Z` runs both jobs and publishes the release `vX.Y.Z` with the one asset `LayoutDesign.zip`, which holds `LayoutDesign.app` at its top level. The latest one is always at `https://github.com/adammcarter/layout-design/releases/latest/download/LayoutDesign.zip`.
+- The tests run one at a time (`-parallel-testing-enabled NO`): the hosted runner has 3 cores, and there the `CoordinatedDiagramFile` deadline tests hang when they run side by side.
+- Run by hand (`gh workflow run release.yml --ref <branch>`), it builds, tests and packages, keeps `LayoutDesign.zip` as a workflow artifact, and publishes nothing.
+- Signing is ad hoc (`CODE_SIGN_IDENTITY=-`): the app is not notarised, so it is fetched with `curl`, which sets no quarantine flag, not with a browser.
+
+To cut a release:
+
+1. Set the new version in `MARKETING_VERSION` (both targets in `project.xcproj`), `AgentMCPServer.version` and `plugin.json`, and commit it to `main`.
+2. Tag that commit `vX.Y.Z` and push the tag. The workflow refuses a tag that does not name the app's version.
 
 ## Commits: format and lint
 
