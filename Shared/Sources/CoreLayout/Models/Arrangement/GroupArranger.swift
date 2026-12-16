@@ -14,6 +14,10 @@ struct GroupArranger {
   /// For each box, the boxes it holds itself, in the order of the list.
   private let members: [[Int]]
 
+  /// Arranges each level's parts, wrapping a long rank at one reach across the flow, the
+  /// same at every level.
+  private let arranger: PartArranger
+
   init(
     boxes: [ArrangementBox],
     links: [ArrangementLink],
@@ -34,6 +38,13 @@ struct GroupArranger {
     }
     self.holders = holders
     self.members = members
+
+    let room = boxes.indices.filter { members[$0].isEmpty }.reduce(0.0) { sum, box in
+      let size = boxes[box].size
+      return sum + (size.width + ArrangementMetrics.boxGap) *
+        (size.height + ArrangementMetrics.rankGap)
+    }
+    arranger = PartArranger(flow: flow, wrapReach: RankWrap.reach(forRoom: room, flow: flow))
   }
 
   /// Every box's frame, the arrangement starting at the origin. In a diagram with a group,
@@ -194,7 +205,7 @@ struct GroupArranger {
         (span.lowerBound + span.upperBound) / 2 - across(size) / 2
       },
       links: shifted(levelLinks, level: level, sizes: sizes, within: within),
-      flow: flow,
+      arranger: arranger,
       isInGroup: group != nil,
     )
     for (box, frame) in zip(level, frames) {

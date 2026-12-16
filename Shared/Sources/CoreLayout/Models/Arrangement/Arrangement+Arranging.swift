@@ -21,6 +21,15 @@ public extension Arrangement {
   /// group, not from the group's middle. A group's own size is not used. A container
   /// that names no box, names its own box or comes round in a loop is taken as none.
   ///
+  /// The ends of a fan wrap: a rank of more than 8 boxes with no link on to a later rank and
+  /// every link into it from one box, or one point a link passes through, that reaches
+  /// further across the flow than the whole drawing would at 16 wide by 10 deep (10 by 16
+  /// flowing right), wraps onto several lines of the same rank, in order, 40 apart along the
+  /// flow, each as long as that reach lets it be. The drawing's room is that of every box
+  /// that holds nothing, each with 40 added across and along, so the reach is the square
+  /// root of 1.6 times that room, or of that room over 1.6 flowing right. Inside a group the
+  /// same reach applies. Every other rank keeps one line.
+  ///
   /// Once every box is placed, each group in turn, the outermost first, has the boxes it
   /// holds itself mirrored across the flow within its padding, each carrying whatever it
   /// holds unmirrored, when the straight lines between the middles of linked boxes then
@@ -57,16 +66,17 @@ public extension Arrangement {
 
   /// Arranges boxes none of which holds another, from the origin. A box's line is how far
   /// across the flow from its middle it is lined up with what it is linked to, and each link
-  /// comes with where on its boxes its ends lie. Parts that no link joins are packed into
-  /// rows, or inside a group into lines across the flow.
+  /// comes with where on its boxes its ends lie. Each part's long ranks wrap at the arranger's
+  /// reach. Parts that no link joins are packed into rows, or inside a group into lines across
+  /// the flow.
   internal static func flat(
     sizes: [Size],
     lines: [Double],
     links: [(link: ArrangementLink, shift: LinkShift)],
-    flow: ArrangementFlow,
+    arranger: PartArranger,
     isInGroup: Bool,
   ) -> [Rect] {
-    let arranger = PartArranger(flow: flow)
+    let flow = arranger.flow
     let parts = ArrangementPart.parts(boxCount: sizes.count, links: links)
     let partFrames = parts.map { part in
       arranger.frames(
