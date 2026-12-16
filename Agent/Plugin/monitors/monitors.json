@@ -1,0 +1,7 @@
+[
+  {
+    "name": "canvas",
+    "command": "\"${CLAUDE_PLUGIN_ROOT}/libexec/canvas\" watch",
+    "description": "Tells this session when the person pauses editing a diagram it has open"
+  }
+]

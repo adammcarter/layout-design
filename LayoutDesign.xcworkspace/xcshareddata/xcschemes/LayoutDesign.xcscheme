@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme
+   LastUpgradeVersion = "2700"
+   version = "1.7">
+   <BuildAction
+      parallelizeBuildables = "YES"
+      buildImplicitDependencies = "YES">
+      <BuildActionEntries>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BCB58F4D30C74A4900FD4331"
+               BuildableName = "LayoutDesign.app"
+               BlueprintName = "LayoutDesign"
+               ReferencedContainer = "container:App/LayoutDesign.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CoreGeometry"
+               BuildableName = "CoreGeometry"
+               BlueprintName = "CoreGeometry"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CoreDiagram"
+               BuildableName = "CoreDiagram"
+               BlueprintName = "CoreDiagram"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CorePresets"
+               BuildableName = "CorePresets"
+               BlueprintName = "CorePresets"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DiagramFiles"
+               BuildableName = "DiagramFiles"
+               BlueprintName = "DiagramFiles"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CoreLayout"
+               BuildableName = "CoreLayout"
+               BlueprintName = "CoreLayout"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CoreBehaviour"
+               BuildableName = "CoreBehaviour"
+               BlueprintName = "CoreBehaviour"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CanvasRender"
+               BuildableName = "CanvasRender"
+               BlueprintName = "CanvasRender"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "MermaidRender"
+               BuildableName = "MermaidRender"
+               BlueprintName = "MermaidRender"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AgentPresence"
+               BuildableName = "AgentPresence"
+               BlueprintName = "AgentPresence"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CanvasView"
+               BuildableName = "CanvasView"
+               BlueprintName = "CanvasView"
+               ReferencedContainer = "container:App/AppModules">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AppUI"
+               BuildableName = "AppUI"
+               BlueprintName = "AppUI"
+               ReferencedContainer = "container:App/AppModules">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AgentMCP"
+               BuildableName = "AgentMCP"
+               BlueprintName = "AgentMCP"
+               ReferencedContainer = "container:Agent">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AgentCLI"
+               BuildableName = "AgentCLI"
+               BlueprintName = "AgentCLI"
+               ReferencedContainer = "container:Agent">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "canvas"
+               BuildableName = "canvas"
+               BlueprintName = "canvas"
+               ReferencedContainer = "container:Agent">
+            </BuildableReference>
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      shouldUseLaunchSchemeArgsEnv = "YES">
+      <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CoreGeometryTests"
+               BuildableName = "CoreGeometryTests"
+               BlueprintName = "CoreGeometryTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CoreDiagramTests"
+               BuildableName = "CoreDiagramTests"
+               BlueprintName = "CoreDiagramTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CorePresetsTests"
+               BuildableName = "CorePresetsTests"
+               BlueprintName = "CorePresetsTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DiagramFilesTests"
+               BuildableName = "DiagramFilesTests"
+               BlueprintName = "DiagramFilesTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CoreLayoutTests"
+               BuildableName = "CoreLayoutTests"
+               BlueprintName = "CoreLayoutTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CoreBehaviourTests"
+               BuildableName = "CoreBehaviourTests"
+               BlueprintName = "CoreBehaviourTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CanvasRenderTests"
+               BuildableName = "CanvasRenderTests"
+               BlueprintName = "CanvasRenderTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "MermaidRenderTests"
+               BuildableName = "MermaidRenderTests"
+               BlueprintName = "MermaidRenderTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AgentPresenceTests"
+               BuildableName = "AgentPresenceTests"
+               BlueprintName = "AgentPresenceTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CanvasViewTests"
+               BuildableName = "CanvasViewTests"
+               BlueprintName = "CanvasViewTests"
+               ReferencedContainer = "container:App/AppModules">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AppUITests"
+               BuildableName = "AppUITests"
+               BlueprintName = "AppUITests"
+               ReferencedContainer = "container:App/AppModules">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BC00FEF530C75F9900343040"
+               BuildableName = "LayoutDesignTests.xctest"
+               BlueprintName = "LayoutDesignTests"
+               ReferencedContainer = "container:App/LayoutDesign.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AgentMCPTests"
+               BuildableName = "AgentMCPTests"
+               BlueprintName = "AgentMCPTests"
+               ReferencedContainer = "container:Agent">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AgentCLITests"
+               BuildableName = "AgentCLITests"
+               BlueprintName = "AgentCLITests"
+               ReferencedContainer = "container:Agent">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "canvasTests"
+               BuildableName = "canvasTests"
+               BlueprintName = "canvasTests"
+               ReferencedContainer = "container:Agent">
+            </BuildableReference>
+         </TestableReference>
+      </Testables>
+   </TestAction>
+   <LaunchAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      launchStyle = "0"
+      useCustomWorkingDirectory = "NO"
+      ignoresPersistentStateOnLaunch = "NO"
+      debugDocumentVersioning = "YES"
+      debugServiceExtension = "internal"
+      allowLocationSimulation = "YES">
+      <BuildableProductRunnable
+         runnableDebuggingMode = "0">
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "BCB58F4D30C74A4900FD4331"
+            BuildableName = "LayoutDesign.app"
+            BlueprintName = "LayoutDesign"
+            ReferencedContainer = "container:App/LayoutDesign.xcodeproj">
+         </BuildableReference>
+      </BuildableProductRunnable>
+   </LaunchAction>
+   <AnalyzeAction
+      buildConfiguration = "Debug">
+   </AnalyzeAction>
+</Scheme>

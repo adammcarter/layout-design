@@ -1,0 +1,14 @@
+{
+  "name": "layout-design",
+  "description": "Layout Design: a diagram canvas that you and Claude share, drawn by Claude and edited in the Layout Design Mac app.",
+  "owner": {
+    "name": "adammcarter"
+  },
+  "plugins": [
+    {
+      "name": "layout-design",
+      "source": "./Agent/Plugin",
+      "description": "A shared diagram canvas: Claude draws systems as boxes, groups and labelled arrows in .diagram files, and you edit the same diagram in the Layout Design Mac app."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+.build/
+.swiftpm/
+xcuserdata/
+DerivedData/
+.DS_Store
+default.profraw
+Agent/Plugin/libexec/*
+!Agent/Plugin/libexec/canvas
+*.xcresult
+build/
+diagrams/
+.claude/
+.remember/
+CLAUDE.local.md
+AGENTS.local.md

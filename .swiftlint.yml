@@ -1,0 +1,87 @@
+included:
+  - App
+  - Shared
+  - Agent
+
+excluded:
+  - App/AppModules/.build
+  - App/AppModules/.swiftpm
+  - Shared/.build
+  - Shared/.swiftpm
+  - Agent/.build
+  - Agent/.swiftpm
+
+opt_in_rules:
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - empty_count
+  - first_where
+  - last_where
+  - contains_over_filter_count
+  - contains_over_filter_is_empty
+  - explicit_init
+  - redundant_nil_coalescing
+  - toggle_bool
+  - fatal_error_message
+  - yoda_condition
+  - multiline_parameters
+  - multiline_arguments
+
+disabled_rules:
+  - trailing_comma
+  - opening_brace
+  - vertical_whitespace
+  - attributes
+
+multiline_parameters:
+  allows_single_line: false
+
+identifier_name:
+  excluded:
+    - x
+    - y
+    - id
+    - to
+
+line_length:
+  warning: 100
+  error: 120
+
+type_body_length:
+  warning: 300
+  error: 400
+
+file_length:
+  warning: 500
+  error: 700
+
+function_body_length:
+  warning: 50
+  error: 80
+
+cyclomatic_complexity:
+  warning: 10
+  error: 15
+
+custom_rules:
+  core_imports_only_core:
+    name: "Core imports only Core"
+    included: '/Shared/Sources/Core[^/]*/.*\.swift$'
+    regex: '^[ \t]*(?:(?:@[A-Za-z_]+(?:\([^)\n]*\))?|public|package|internal|fileprivate|private)[ \t]+)*import[ \t]+(?:(?:struct|class|enum|protocol|typealias|func|let|var|actor|macro)[ \t]+)?(?!Core)(?!(?:struct|class|enum|protocol|typealias|func|let|var|actor|macro)[ \t])[A-Za-z_]'
+    message: "A Core module imports only other Core modules."
+    severity: error
+  legacy_concurrency:
+    name: "Legacy concurrency"
+    regex: '\b(DispatchQueue|DispatchGroup|DispatchSemaphore|DispatchWorkItem|DispatchSource|NSLock|NSRecursiveLock|NSCondition|NSConditionLock|OperationQueue|BlockOperation|Thread|pthread_mutex_t|os_unfair_lock)\b'
+    message: "Use Swift Concurrency (async/await, actors) instead of legacy concurrency primitives."
+    severity: error
+  unchecked_sendable:
+    name: "Unchecked Sendable"
+    regex: '@unchecked\s+Sendable'
+    message: "A type that needs @unchecked Sendable is state that should be an actor."
+    severity: error
+  single_line_closure_body:
+    name: "Single-line closure body"
+    regex: '(?<!else\s)\{(?![^{}]*\bin\b)\s*[^}\n]*\([^}\n]*\)[^}\n]*\}'
+    message: "A closure that does something opens onto its own lines."
+    severity: warning

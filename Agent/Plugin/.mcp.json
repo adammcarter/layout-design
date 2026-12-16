@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "canvas": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/libexec/canvas",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

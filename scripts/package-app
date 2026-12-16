@@ -1,0 +1,177 @@
+#!/bin/bash
+# Packages a release of the Mac app with the agent's tool inside it.
+#
+# Takes an app and a canvas that Xcode built, and writes to the output folder a copy of the
+# app with the tool at Contents/Helpers/canvas, signed: the helper first, with the hardened
+# runtime and no entitlements (so no sandbox), then the app, keeping its own entitlements.
+# The helper uses the app's own Contents/Resources/Shared_MermaidRender.bundle; no second copy
+# is made. It builds nothing: building stays in Xcode.
+#
+# Then it checks the copy: the signature, one Mermaid bundle, the helper's version against the
+# app's, and that the helper answers MCP and draws a Mermaid block from inside the app.
+
+set -euo pipefail
+
+readonly helper_identifier="com.adammcarter.LayoutDesign.canvas"
+readonly library="Shared_MermaidRender.bundle"
+# The tools canvas mcp serves (docs/agent-tool.md). Change it when a tool is added or removed.
+readonly expected_tools=14
+
+usage() {
+  cat <<'EOF'
+Usage: scripts/package-app --app PATH --canvas PATH --identity IDENTITY --output FOLDER
+
+  --app       LayoutDesign.app as Xcode built it
+  --canvas    the canvas program as Xcode built it
+  --identity  the signing identity; "-" signs ad hoc, for development
+  --output    the folder the packaged app is written to; it must not hold one already
+EOF
+}
+
+fail() {
+  echo "package-app: $*" >&2
+  exit 1
+}
+
+# Puts the value after an option in $value, or fails naming the option.
+take() {
+  [[ $# -ge 2 && -n "$2" ]] || fail "$1 needs a value"
+  value="$2"
+}
+
+app=""
+canvas=""
+identity=""
+output=""
+value=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --app) take "$@"; app="$value"; shift 2 ;;
+    --canvas) take "$@"; canvas="$value"; shift 2 ;;
+    --identity) take "$@"; identity="$value"; shift 2 ;;
+    --output) take "$@"; output="$value"; shift 2 ;;
+    -h | --help) usage; exit 0 ;;
+    *) usage >&2; fail "unknown argument: $1" ;;
+  esac
+done
+
+[[ -n "$app" ]] || { usage >&2; fail "give the built app with --app"; }
+[[ -n "$canvas" ]] || { usage >&2; fail "give the built canvas with --canvas"; }
+[[ -n "$identity" ]] || { usage >&2; fail "give a signing identity with --identity (- for ad hoc)"; }
+[[ -n "$output" ]] || { usage >&2; fail "give an output folder with --output"; }
+
+[[ -f "$app/Contents/Info.plist" ]] || fail "no built app at $app"
+[[ -f "$canvas" && -x "$canvas" ]] || fail "no built canvas program at $canvas"
+[[ -d "$app/Contents/Resources/$library" ]] ||
+  fail "the app has no $library in Contents/Resources; build it again in Xcode"
+[[ ! -e "$app/Contents/Helpers" ]] || fail "the app at $app already has a Contents/Helpers folder"
+
+mkdir -p "$output"
+output="$(cd "$output" && pwd -P)"
+case "$output/" in
+  /Applications/* | /System/* | /Library/*) fail "the output folder may not be under $output" ;;
+esac
+packaged="$output/$(basename "$app")"
+[[ ! -e "$packaged" ]] || fail "$packaged already exists; give an empty output folder"
+
+work="$(mktemp -d)"
+server=""
+cleanup() {
+  if [[ -n "$server" ]]; then
+    kill "$server" 2>/dev/null || true
+  fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
+
+timestamp=(--timestamp)
+if [[ "$identity" == "-" ]]; then
+  timestamp=(--timestamp=none)
+fi
+
+echo "==> Copying the app and the tool"
+ditto "$app" "$packaged"
+mkdir -p "$packaged/Contents/Helpers"
+ditto "$canvas" "$packaged/Contents/Helpers/canvas"
+
+echo "==> Signing"
+codesign -d --entitlements - --xml "$app" >"$work/app.entitlements" 2>/dev/null
+app_options=()
+if codesign -dv "$app" 2>&1 | grep -q 'flags=.*runtime'; then
+  app_options=(--options runtime)
+fi
+main_executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$packaged/Contents/Info.plist")"
+
+# Inside out: other code in the app, then the helper, then the app.
+for nested in "$packaged"/Contents/MacOS/* "$packaged"/Contents/Frameworks/*; do
+  [[ -e "$nested" && "$(basename "$nested")" != "$main_executable" ]] || continue
+  codesign --force --sign "$identity" "${timestamp[@]}" \
+    --preserve-metadata=identifier,entitlements,flags "$nested"
+done
+codesign --force --sign "$identity" "${timestamp[@]}" --options runtime \
+  --identifier "$helper_identifier" "$packaged/Contents/Helpers/canvas"
+codesign --force --sign "$identity" "${timestamp[@]}" ${app_options[@]+"${app_options[@]}"} \
+  --entitlements "$work/app.entitlements" "$packaged"
+
+echo "==> Verifying $packaged"
+codesign --verify --deep --strict --verbose=2 "$packaged"
+
+if codesign -d --entitlements - --xml "$packaged/Contents/Helpers/canvas" 2>/dev/null |
+  grep -q 'com.apple.security.app-sandbox'; then
+  fail "the helper carries the sandbox entitlement"
+fi
+codesign -dv "$packaged/Contents/Helpers/canvas" 2>&1 | grep -q 'flags=.*runtime' ||
+  fail "the helper is not signed with the hardened runtime"
+
+libraries="$(find "$packaged" -name "$library" -type d | wc -l | tr -d ' ')"
+[[ "$libraries" == "1" ]] || fail "the app holds $libraries copies of $library, not one"
+
+app_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$packaged/Contents/Info.plist")"
+tool_version="$("$packaged/Contents/Helpers/canvas" --version)"
+[[ "$tool_version" == "$app_version" ]] ||
+  fail "canvas --version says $tool_version, the app's version is $app_version"
+echo "canvas --version: $tool_version, the app's version: $app_version"
+
+# canvas mcp, spoken to over pipes in a fresh project, showing nothing.
+project="$work/project"
+mkdir -p "$project"
+mkfifo "$work/in" "$work/out"
+CLAUDE_PROJECT_DIR="$project" CANVAS_STATE_DIR="$work/state" CANVAS_READER="package-app" \
+  "$packaged/Contents/Helpers/canvas" mcp <"$work/in" >"$work/out" 2>/dev/null &
+server=$!
+exec 3>"$work/in" 4<"$work/out"
+
+next_id=0
+answer=""
+# Sends one request and puts the line that answers it in $answer.
+request() {
+  next_id=$((next_id + 1))
+  printf '{"jsonrpc":"2.0","id":%d,"method":"%s","params":%s}\n' "$next_id" "$1" "$2" >&3
+  while IFS= read -r -t 60 -u 4 answer; do
+    if [[ "$answer" == *"\"id\":$next_id,"* || "$answer" == *"\"id\":$next_id}"* ]]; then
+      return 0
+    fi
+  done
+  fail "canvas mcp gave no answer to $1"
+}
+
+request initialize '{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"package-app","version":"1"}}'
+printf '{"jsonrpc":"2.0","method":"notifications/initialized"}\n' >&3
+[[ "$answer" == *'"serverInfo"'* ]] || fail "canvas mcp did not answer initialize: $answer"
+
+request tools/list '{}'
+tools="$(printf '%s' "$answer" | plutil -extract result.tools raw -o - -)"
+[[ "$tools" == "$expected_tools" ]] || fail "canvas mcp lists $tools tools, not $expected_tools"
+echo "canvas mcp: initialize answered, tools/list has $tools tools"
+
+request tools/call '{"name":"open_diagram","arguments":{"diagram":"check","show":false}}'
+request tools/call '{"name":"set_mermaid","arguments":{"diagram":"check","source":"flowchart LR\n  A --> B"}}'
+[[ "$answer" == *"Mermaid drew it"* ]] ||
+  fail "the helper did not draw a Mermaid block with the app's library: $answer"
+echo "canvas mcp: set_mermaid drew a block with the app's own $library"
+
+exec 3>&- 4<&-
+wait "$server" 2>/dev/null || true
+server=""
+
+echo "==> Packaged $packaged"

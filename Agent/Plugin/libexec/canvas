@@ -1,0 +1,41 @@
+#!/bin/sh
+# Runs the Layout Design app's canvas tool with every argument it was given.
+# stdout carries the MCP protocol, so this script writes only to stderr.
+#
+# The tool is LAYOUT_DESIGN_CANVAS when set (a canvas binary, for development),
+# else <app>/Contents/Helpers/canvas, where <app> is LAYOUT_DESIGN_APP when set,
+# else /Applications/LayoutDesign.app, else the first app Spotlight finds by bundle id
+# that carries the tool. Without a tool, `hook` and `watch` end quietly, since they
+# run on every prompt; `mcp` says how to fix it on stderr.
+
+if [ -n "${LAYOUT_DESIGN_CANVAS:-}" ]; then
+  tool="$LAYOUT_DESIGN_CANVAS"
+else
+  app="${LAYOUT_DESIGN_APP:-}"
+  if [ -z "$app" ]; then
+    app=/Applications/LayoutDesign.app
+    if [ ! -x "$app/Contents/Helpers/canvas" ]; then
+      found=$(/usr/bin/mdfind 'kMDItemCFBundleIdentifier == "com.adammcarter.LayoutDesign"' 2>/dev/null |
+        while IFS= read -r candidate; do
+          if [ -x "$candidate/Contents/Helpers/canvas" ]; then
+            printf '%s\n' "$candidate"
+            break
+          fi
+        done)
+      if [ -n "$found" ]; then
+        app="$found"
+      fi
+    fi
+  fi
+  tool="$app/Contents/Helpers/canvas"
+fi
+
+if [ ! -x "$tool" ]; then
+  case "${1:-}" in
+    hook | watch) exit 0 ;;
+  esac
+  echo "Layout Design's canvas tool was not found at $tool: install the Layout Design app, or set LAYOUT_DESIGN_CANVAS to a canvas tool." >&2
+  exit 1
+fi
+
+exec "$tool" "$@"
