@@ -73,7 +73,7 @@ The hook reads with a short deadline, else plainly, and prints nothing on failur
 
 ## Pictures
 
-`get_picture` draws with the app's painter (`ScenePictureDrawer`), always light. `PictureScale` keeps each side at most 2000 pixels; a diagram too big to read so is refused, asking for a focus. `focus` takes ids of boxes, groups and blocks to frame.
+`get_picture` draws with the shared picture maker (`ScenePictureDrawer` over DiagramPictures' `DiagramPicturer`), the app's painter, always light. `PictureScale` keeps each side at most 2000 pixels; a diagram too big to read so is refused, asking for a focus. `focus` takes ids of boxes, groups and blocks to frame.
 
 ## Who is here
 

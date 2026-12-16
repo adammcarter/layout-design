@@ -17,9 +17,9 @@ struct BuiltAppTests {
     return try #require(plist as? [String: Any])
   }
 
-  private static func entitlements() throws -> [String: Any] {
+  static func entitlements(of bundle: URL = appURL) throws -> [String: Any] {
     var code: SecStaticCode?
-    #expect(SecStaticCodeCreateWithPath(appURL as CFURL, [], &code) == errSecSuccess)
+    #expect(SecStaticCodeCreateWithPath(bundle as CFURL, [], &code) == errSecSuccess)
     var information: CFDictionary?
     let flags = SecCSFlags(rawValue: kSecCSRequirementInformation)
     #expect(try SecCodeCopySigningInformation(#require(code), flags, &information) == errSecSuccess)
@@ -85,6 +85,70 @@ struct BuiltAppTests {
     #expect(entitlements["com.apple.security.app-sandbox"] as? Bool == true)
     #expect(entitlements["com.apple.security.files.user-selected.read-write"] as? Bool == true)
     #expect(entitlements["com.apple.security.files.user-selected.read-only"] == nil)
+  }
+}
+
+/// The Quick Look extensions inside the built app, read from the outside.
+struct BuiltQuickLookTests {
+  private static let plugIns = Bundle(for: BundleMarker.self).bundleURL
+    .deletingLastPathComponent()
+    .appending(path: "LayoutDesign.app/Contents/PlugIns")
+
+  private static func extensionAttributes(of name: String) throws -> [String: Any] {
+    let url = plugIns.appending(path: "\(name).appex/Contents/Info.plist")
+    let plist = try PropertyListSerialization.propertyList(
+      from: Data(contentsOf: url),
+      format: nil,
+    )
+    let info = try #require(plist as? [String: Any])
+
+    return try #require(info["NSExtension"] as? [String: Any])
+  }
+
+  @Test
+  func `the app holds the preview and the thumbnail extensions and nothing else`() throws {
+    let names = try FileManager.default.contentsOfDirectory(atPath: Self.plugIns.path).sorted()
+
+    #expect(names == ["QuickLookPreview.appex", "QuickLookThumbnail.appex"])
+  }
+
+  @Test(arguments: [
+    ("QuickLookPreview", "com.apple.quicklook.preview", "QuickLookPreview.PreviewProvider"),
+    ("QuickLookThumbnail", "com.apple.quicklook.thumbnail", "QuickLookThumbnail.ThumbnailProvider"),
+  ])
+  func `each extension serves the diagram type from its provider`(
+    name: String,
+    point: String,
+    principal: String,
+  ) throws {
+    let nsExtension = try Self.extensionAttributes(of: name)
+    let attributes = try #require(nsExtension["NSExtensionAttributes"] as? [String: Any])
+
+    #expect(nsExtension["NSExtensionPointIdentifier"] as? String == point)
+    #expect(nsExtension["NSExtensionPrincipalClass"] as? String == principal)
+    #expect(
+      attributes["QLSupportedContentTypes"] as? [String] == [UTType.layoutDesignDiagram.identifier],
+    )
+  }
+
+  @Test
+  func `the preview is data-based`() throws {
+    let nsExtension = try Self.extensionAttributes(of: "QuickLookPreview")
+    let attributes = try #require(nsExtension["NSExtensionAttributes"] as? [String: Any])
+
+    #expect(attributes["QLIsDataBasedPreview"] as? Bool == true)
+  }
+
+  @Test(arguments: ["QuickLookPreview", "QuickLookThumbnail"])
+  func `each extension is sandboxed and may only read`(name: String) throws {
+    let entitlements = try BuiltAppTests.entitlements(
+      of: Self.plugIns.appending(path: "\(name).appex"),
+    )
+
+    #expect(entitlements["com.apple.security.app-sandbox"] as? Bool == true)
+    #expect(entitlements["com.apple.security.files.user-selected.read-only"] as? Bool == true)
+    #expect(entitlements["com.apple.security.files.user-selected.read-write"] == nil)
+    #expect(entitlements["com.apple.security.network.client"] == nil)
   }
 }
 

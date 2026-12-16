@@ -35,6 +35,7 @@ Shared has a core of plain Swift and an edge where Apple code is allowed.
 
    DiagramFiles ──▶ CoreDiagram, CoreGeometry
    CanvasRender ──▶ CoreBehaviour, CoreDiagram, CoreGeometry
+   DiagramPictures ──▶ DiagramFiles, CanvasRender, CoreBehaviour, CoreDiagram
    MermaidRender     (no module of ours)
    AgentPresence     (no module of ours)
 ```
@@ -48,6 +49,7 @@ Shared has a core of plain Swift and an edge where Apple code is allowed.
 | `CoreBehaviour` | Select, drag, snap, undo, clipboard and what to draw: `CanvasSession`, `CanvasHistory`, `DiagramScene`, `DrawingRules`. | CoreDiagram, CoreGeometry, CoreLayout |
 | `DiagramFiles` | Reads and writes a `.diagram` file (`DiagramFile`). | CoreDiagram, CoreGeometry, Foundation |
 | `CanvasRender` | Turns a `DiagramScene` into pixels, on screen and as a picture file (`ScenePainter`, `ScenePicture`, `CanvasPalette`), works out how items are painted while a change plays (`CanvasMotion`) and the order changes play in (`MotionQueue`), and measures text (`CoreTextMeasurer`). | CoreBehaviour, CoreDiagram, CoreGeometry, Core Graphics, Core Text, ImageIO, SwiftUI; AppKit for fonts and icons |
+| `DiagramPictures` | The one picture maker, for `get_picture` and Quick Look: a diagram or `.diagram` file to a picture (`DiagramPicturer`, `DiagramFilePicturer`). See [quick-look.md](quick-look.md). | DiagramFiles, CanvasRender, CoreBehaviour, CoreDiagram, Foundation |
 | `MermaidRender` | Turns Mermaid text into a one-page vector PDF (`MermaidRendering`, `MermaidRenderer`, `MermaidPicture`). The only module that touches a web view and the bundled Mermaid library. See [mermaid.md](mermaid.md). | Foundation, WebKit, Core Graphics |
 | `AgentPresence` | The live notes an agent's tool sends the app: who is here, which diagrams it has open, what it is doing (`PresenceMessage`, `DiagramFingerprint`), and the Mac's channel for them (`DistributedPresenceChannel`). AgentMCP sends them; AppUI hears them. | Foundation, CryptoKit |
 
@@ -56,6 +58,7 @@ The core is meant to run on every platform, the web included, so it stays free o
 ## App
 
 ```text
+   QuickLookPreview, QuickLookThumbnail (extensions) ──▶ Shared (DiagramPictures)
    LayoutDesign (app target) ──▶ AppUI ──▶ CanvasView
                                    │           │
                                    ├───────────┴──▶ Shared (CanvasRender and the core)
@@ -68,7 +71,6 @@ The core is meant to run on every platform, the web included, so it stays free o
 | `AppUI` | Windows, toolbar, menus, popovers, the zoom pill and the edit bar, all system controls; the document (`DiagramDocument`), each window's model (`LiveDiagram`), its figures' pictures (`FigurePictures`) and the app's list of connected agents (`ConnectedAgents`). | CanvasView, CanvasRender, DiagramFiles, CoreBehaviour, CoreDiagram, CorePresets, MermaidRender, AgentPresence |
 
 The app target holds only `LayoutDesignApp`, which starts `AppUI`'s `DiagramViewerScene`, plus the app icon (`AppIcon.icon`), the asset catalogue and `Info.plist`.
-
 The app holds the open diagrams. The Mac's document system owns each file: `DiagramDocument` is a `ReferenceFileDocument` that reads and writes through DiagramFiles. Each window's `LiveDiagram` holds the diagram it shows, the pointer session and the window's history, and hands every committed change to the document. [document.md](document.md) has why it is a `ReferenceFileDocument`.
 
 ## Agent
@@ -78,12 +80,12 @@ The agent's tool and the Mac app are two parallel entry points over Shared. They
 ```text
    canvas ──▶ AgentCLI ──▶ AgentMCP ──▶ Shared (CoreGeometry, CoreDiagram, CorePresets,
                                                CoreBehaviour, DiagramFiles, CanvasRender,
-                                               MermaidRender, AgentPresence)
+                                               DiagramPictures, MermaidRender, AgentPresence)
 ```
 
 | Module | What it is for | May use |
 |---|---|---|
-| `AgentMCP` | The tools, the runner that does each call, edit news, pictures, and the MCP server (`AgentMCPServer`). | CoreGeometry, CoreDiagram, CorePresets, CoreBehaviour, DiagramFiles, CanvasRender, MermaidRender, AgentPresence, Foundation, MCP |
+| `AgentMCP` | The tools, the runner that does each call, edit news, pictures, and the MCP server (`AgentMCPServer`). | CoreGeometry, CoreDiagram, CorePresets, CoreBehaviour, DiagramFiles, CanvasRender, DiagramPictures, MermaidRender, AgentPresence, Foundation, MCP |
 | `AgentCLI` | The commands `canvas mcp`, `canvas hook prompt` and `canvas watch`, and the reader each works for. | AgentMCP, ArgumentParser, Foundation |
 | `canvas` | The one program: it parses its arguments and runs the command. | AgentCLI, ArgumentParser |
 | `Agent/Plugin` | The Claude Code plugin that ships the program. | runs `canvas` |
@@ -91,7 +93,7 @@ The agent's tool and the Mac app are two parallel entry points over Shared. They
 ## Rules that bind modules
 
 - A module whose name starts with `Core` imports only other `Core` modules: never Foundation, never anything else. The SwiftLint rule `core_imports_only_core` enforces it and refuses the commit.
-- Only AppUI and AgentMCP use MermaidRender. CanvasRender and the core never do: a figure's picture is handed to the painter from outside.
+- Only AppUI and AgentMCP use MermaidRender. CanvasRender, DiagramPictures and the core never do: a figure's picture is handed to the painter from outside.
 - App and Agent each depend on Shared, never on each other. Shared depends on neither.
 - Dependencies point one way, as in the diagrams above. A new module or a new edge between modules is a structural change and is proposed before it is built.
 - The diagram's data has no separate models module. Any module may read a `Diagram`; the only way to change one is `Diagram.applying(_:)` with `DiagramEdit` values.

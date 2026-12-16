@@ -43,6 +43,10 @@ let package = Package(
       targets: ["CanvasRender"],
     ),
     .library(
+      name: "DiagramPictures",
+      targets: ["DiagramPictures"],
+    ),
+    .library(
       name: "MermaidRender",
       targets: ["MermaidRender"],
     ),
@@ -154,6 +158,27 @@ let package = Package(
         "CoreBehaviour",
         "CoreDiagram",
         "CoreGeometry",
+      ],
+      swiftSettings: strictSettings,
+    ),
+    .target(
+      name: "DiagramPictures",
+      dependencies: [
+        "CanvasRender",
+        "CoreBehaviour",
+        "CoreDiagram",
+        "DiagramFiles",
+      ],
+      swiftSettings: strictSettings,
+    ),
+    .testTarget(
+      name: "DiagramPicturesTests",
+      dependencies: [
+        "DiagramPictures",
+        "CanvasRender",
+        "CoreDiagram",
+        "CoreGeometry",
+        "DiagramFiles",
       ],
       swiftSettings: strictSettings,
     ),

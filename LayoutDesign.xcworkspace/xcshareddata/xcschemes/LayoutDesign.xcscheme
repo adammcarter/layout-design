@@ -28,6 +28,34 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BCA0FFBB30D30573000161C9"
+               BuildableName = "QuickLookPreview.appex"
+               BlueprintName = "QuickLookPreview"
+               ReferencedContainer = "container:App/LayoutDesign.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BCA0FFD230D30573000161C9"
+               BuildableName = "QuickLookThumbnail.appex"
+               BlueprintName = "QuickLookThumbnail"
+               ReferencedContainer = "container:App/LayoutDesign.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "CoreGeometry"
                BuildableName = "CoreGeometry"
                BlueprintName = "CoreGeometry"
@@ -115,6 +143,20 @@
                BlueprintIdentifier = "CanvasRender"
                BuildableName = "CanvasRender"
                BlueprintName = "CanvasRender"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DiagramPictures"
+               BuildableName = "DiagramPictures"
+               BlueprintName = "DiagramPictures"
                ReferencedContainer = "container:Shared">
             </BuildableReference>
          </BuildActionEntry>
@@ -291,6 +333,16 @@
                BlueprintIdentifier = "CanvasRenderTests"
                BuildableName = "CanvasRenderTests"
                BlueprintName = "CanvasRenderTests"
+               ReferencedContainer = "container:Shared">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DiagramPicturesTests"
+               BuildableName = "DiagramPicturesTests"
+               BlueprintName = "DiagramPicturesTests"
                ReferencedContainer = "container:Shared">
             </BuildableReference>
          </TestableReference>
