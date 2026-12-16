@@ -10,7 +10,7 @@ import CoreDiagram
 /// it to how the scene after draws it. What it added arrives: shapes, notes and figures grow as
 /// they fade in, and arrows draw themselves at full opacity from their start to their end,
 /// unpainted until they start, from 0 s when nothing grows, else once the growing is
-/// `arrowDrawingStart` through its time; their labels and badges fade in once their lines are
+/// `arrowDrawingStart` through its time; their labels fade in once their lines are
 /// whole, and the notes pinned to them arrive then. A ring comes up round each item whose content
 /// changed as its cross-fade starts. Made for Reduce Motion, nothing travels: what leaves and what
 /// arrives only fades, at its own size and drawn whole, an added arrow from 0 s with its label and
@@ -61,7 +61,7 @@ public struct CanvasMotion: Sendable {
   /// How an added arrow draws itself: slow at first and slow to rest.
   public static let arrowDrawingCurve = TimingCurve.easeInEaseOut
 
-  /// How long an added arrow's label and badge take to fade in, once its line is whole.
+  /// How long an added arrow's label takes to fade in, once its line is whole.
   public static let labelArrivingTime = 0.15
 
   /// How long an item a change altered takes to cross-fade from how the scene before drew it to

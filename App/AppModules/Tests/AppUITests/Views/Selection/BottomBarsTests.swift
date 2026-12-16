@@ -224,7 +224,7 @@ struct BottomBarsTests {
 
     let dimmed = try #require(stage.bar)
     let controls = Self.controls(in: dimmed)
-    #expect(controls.count == 5)
+    #expect(controls.count == 4)
     let isDimmed = controls.allSatisfy { control in
       !control.isEnabled
     }

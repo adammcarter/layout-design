@@ -51,42 +51,20 @@ struct AgentToolRunnerUpdateNodeTests {
   }
 
   @Test
-  func `kind, tech, description and status change, and read back in the same words`(
-  ) async throws {
+  func `kind, tech and description change, and read back in the same words`() async throws {
     let project = try project(holding: shopDiagram(), as: "shop")
     let runner = makeRunner(project: project.url)
 
     _ = try await runner.run(toolName: "update_node", arguments: [
       "diagram": "shop", "id": "api", "kind": "datastore", "tech": "Postgres",
-      "description": "Every order", "status": "changed",
+      "description": "Every order",
     ])
 
     let nodes = try await readout("shop", with: runner)["nodes"]
     #expect(nodes?.arrayValue?[2] == [
       "id": "api", "kind": "datastore", "name": "API", "tech": "Postgres",
-      "description": "Every order", "parent": "shop", "status": "changed",
+      "description": "Every order", "parent": "shop",
     ])
-  }
-
-  @Test
-  func `status existing takes the badge away, and is never read back`() async throws {
-    var start = try shopDiagram()
-    var api = try #require(start.shapes.first { $0.id.rawValue == "api" })
-    BadgePreset.removed.apply(to: &api)
-    start = try start.applying([.changeShape(api)])
-    let project = try project(holding: start, as: "shop")
-    let runner = makeRunner(project: project.url)
-
-    _ = try await runner.run(
-      toolName: "update_node",
-      arguments: ["diagram": "shop", "id": "api", "status": "existing"],
-    )
-
-    let saved = try #require(savedDiagram("shop", in: project.url).shapes.last)
-    #expect(saved.badge == nil)
-    #expect(!saved.isCrossedOut)
-    let nodes = try await readout("shop", with: runner)["nodes"]
-    #expect(nodes?.arrayValue?[2].objectValue?["status"] == nil)
   }
 
   @Test

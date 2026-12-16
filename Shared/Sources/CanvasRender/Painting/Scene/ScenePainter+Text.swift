@@ -4,7 +4,7 @@ import CoreText
 
 extension ScenePainter {
   /// One line of text in its frame: cut short with an ellipsis when it is too wide, centred
-  /// or left-aligned, centred vertically, and struck through when asked.
+  /// or left-aligned and centred vertically.
   func paintText(
     _ text: SceneText,
     in context: CGContext,
@@ -26,15 +26,6 @@ extension ScenePainter {
     context.textMatrix = CGAffineTransform(scaleX: 1, y: -1)
     context.textPosition = CGPoint(x: origin.x, y: baseline)
     CTLineDraw(line, context)
-
-    if text.isStruckThrough {
-      let middle = baseline - CTFontGetXHeight(font) / 2
-      context.setStrokeColor(palette.textColor(for: text.role))
-      context.setLineWidth(1)
-      context.move(to: CGPoint(x: origin.x, y: middle))
-      context.addLine(to: CGPoint(x: origin.x + width, y: middle))
-      context.strokePath()
-    }
   }
 
   /// Where the painter stands a caret before each character of the text, and one after the

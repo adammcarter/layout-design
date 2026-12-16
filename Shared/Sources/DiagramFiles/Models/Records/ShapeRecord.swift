@@ -1,7 +1,6 @@
 import CoreDiagram
 
-/// A shape as the file spells it. Empty text, absent values and a false crossed-out flag
-/// are left out.
+/// A shape as the file spells it. Empty text and absent values are left out.
 struct ShapeRecord: Codable {
   private enum CodingKeys: String, CodingKey, CaseIterable {
     case id
@@ -13,13 +12,14 @@ struct ShapeRecord: Codable {
     case icon
     case fill
     case outline
-    case badge
-    case crossedOut
     case container
     case position
     case size
     case presetName
   }
+
+  /// Fields an older file may still carry, read past and never written.
+  private static let ignoredFields: Set<String> = ["badge", "crossedOut"]
 
   let shape: DiagramShape
 
@@ -28,7 +28,7 @@ struct ShapeRecord: Codable {
   }
 
   init(from decoder: any Decoder) throws {
-    try decoder.rejectUnknownFields(besides: CodingKeys.self)
+    try decoder.rejectUnknownFields(besides: CodingKeys.self, ignoring: Self.ignoredFields)
     let values = try decoder.container(keyedBy: CodingKeys.self)
 
     shape = try DiagramShape(
@@ -41,8 +41,6 @@ struct ShapeRecord: Codable {
       fill: values.decodeIfPresent(ColorRecord.self, forKey: .fill)?.color,
       outline: values.decode(StrokeRecord.self, forKey: .outline).stroke,
       cornerRadius: values.decode(Double.self, forKey: .cornerRadius),
-      badge: values.decodeIfPresent(BadgeRecord.self, forKey: .badge)?.badge,
-      isCrossedOut: values.decodeIfPresent(Bool.self, forKey: .crossedOut) ?? false,
       container: values.decodeIdentifierIfPresent(forKey: .container),
       position: values.decodeIfPresent(PositionRecord.self, forKey: .position)?.position,
       size: values.decodeIfPresent(SizeRecord.self, forKey: .size)?.size,
@@ -61,8 +59,6 @@ struct ShapeRecord: Codable {
     try values.encodeIfPresent(shape.icon?.fileWord, forKey: .icon)
     try values.encodeIfPresent(shape.fill.map(ColorRecord.init), forKey: .fill)
     try values.encode(StrokeRecord(shape.outline), forKey: .outline)
-    try values.encodeIfPresent(shape.badge.map(BadgeRecord.init), forKey: .badge)
-    try values.encodeFlag(shape.isCrossedOut, forKey: .crossedOut)
     try values.encodeIfPresent(shape.container?.rawValue, forKey: .container)
     try values.encodeIfPresent(shape.position.map(PositionRecord.init), forKey: .position)
     try values.encodeIfPresent(shape.size.map(SizeRecord.init), forKey: .size)

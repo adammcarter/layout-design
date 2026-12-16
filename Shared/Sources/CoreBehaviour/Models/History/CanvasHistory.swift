@@ -62,9 +62,6 @@ public struct CanvasHistory: Equatable, Sendable {
     /// The selected box made another kind or another shape.
     case changeKind
 
-    /// The selected box given another status, or none.
-    case changeStatus
-
     /// The diagram changed by something other than this window, such as another app saving
     /// the file.
     case outsideChange

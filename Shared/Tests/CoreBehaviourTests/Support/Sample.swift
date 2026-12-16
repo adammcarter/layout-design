@@ -24,11 +24,6 @@ enum Sample {
     pattern: .solid,
   )
 
-  static let badge = DiagramBadge(
-    text: "NEW",
-    color: DiagramColor(red: 1, green: 0.2, blue: 0.2, opacity: 1),
-  )
-
   static func identifier(_ text: String) throws(DiagramError) -> ItemIdentifier {
     try ItemIdentifier(validating: text)
   }
@@ -53,8 +48,6 @@ enum Sample {
       fill: fill,
       outline: outline,
       cornerRadius: 12,
-      badge: nil,
-      isCrossedOut: false,
       container: container.map { text in
         try ItemIdentifier(validating: text)
       },
@@ -99,8 +92,6 @@ enum Sample {
       line: line,
       startHead: startHead,
       endHead: endHead,
-      badge: nil,
-      isCrossedOut: false,
       presetName: nil,
     )
   }

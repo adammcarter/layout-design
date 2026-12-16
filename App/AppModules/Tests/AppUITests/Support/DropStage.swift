@@ -102,8 +102,6 @@ struct DropStage {
           fill: nil,
           outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
           cornerRadius: 12,
-          badge: nil,
-          isCrossedOut: false,
           container: nil,
           position: placed
             ? DiagramPosition(point: Point(x: Double(index) * 200, y: 0), isPlacedByPerson: true)
@@ -122,8 +120,6 @@ struct DropStage {
           line: DiagramStroke(color: nil, width: 1, pattern: .solid),
           startHead: nil,
           endHead: .filled,
-          badge: nil,
-          isCrossedOut: false,
           presetName: nil,
         ),
       ],

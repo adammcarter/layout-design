@@ -34,7 +34,6 @@ extension SceneFigure {
             height: FigureMetrics.titleHeight,
           ),
           isCentered: false,
-          isStruckThrough: false,
         )
         : nil,
     )

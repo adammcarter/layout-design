@@ -39,29 +39,16 @@ struct NodeRequestTests {
   }
 
   @Test
-  func `a plain shape takes its colour, and a status is shown as a badge`() throws {
+  func `a plain shape takes its colour`() throws {
     let request = try NodeRequest([
       "kind": "diamond",
       "name": "Paid?",
       "color": "orange",
-      "status": "removed",
     ])
 
     let shape = try request.makeShape(id: identifier("paid"))
 
     #expect(ColorName(describing: shape) == .orange)
-    #expect(BadgePreset(describing: shape) == .removed)
-    #expect(shape.isCrossedOut)
-  }
-
-  @Test
-  func `status existing is no badge at all`() throws {
-    let request = try NodeRequest(["kind": "service", "name": "API", "status": "existing"])
-
-    let shape = try request.makeShape(id: identifier("api"))
-
-    #expect(shape.badge == nil)
-    #expect(!shape.isCrossedOut)
   }
 
   @Test

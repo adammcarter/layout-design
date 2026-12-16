@@ -32,11 +32,11 @@ enum SelectionStage {
     return shape
   }
 
-  /// A sized group `g` holding `api`, a Service showing the Changed status, and `oval`, a plain
-  /// ellipse, joined by `api--oval`; outside it `words`, a text, and `plain`, a rectangle with
-  /// no preset; and `note-1` on `api`. Everything placed by a person.
+  /// A sized group `g` holding `api`, a Service, and `oval`, a plain ellipse, joined by
+  /// `api--oval`; outside it `words`, a text, and `plain`, a rectangle with no preset; and
+  /// `note-1` on `api`. Everything placed by a person.
   static func placed() throws -> Diagram {
-    var api = try shape(
+    let api = try shape(
       .service,
       "api",
       title: "Service",
@@ -44,7 +44,6 @@ enum SelectionStage {
       size: Size(width: 160, height: 60),
       in: "g",
     )
-    BadgePreset.changed.apply(to: &api)
     return try Diagram(
       title: "Selection",
       direction: .right,
@@ -92,8 +91,6 @@ enum SelectionStage {
       fill: nil,
       outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
       cornerRadius: 0,
-      badge: nil,
-      isCrossedOut: false,
       container: nil,
       position: DiagramPosition(point: Point(x: 700, y: 320), isPlacedByPerson: true),
       size: Size(width: 100, height: 40),
@@ -146,8 +143,8 @@ enum SelectionStage {
     try #require(diagram.shapes.first { $0.id.rawValue == name })
   }
 
-  /// Takes a step of the selection bar or the Arrange menu: `a` given the ellipse's look, or the
-  /// New status, through the window's diagram; any other step as `ArrangeStage.take` takes it.
+  /// Takes a step of the selection bar or the Arrange menu: `a` given the ellipse's look through
+  /// the window's diagram; any other step as `ArrangeStage.take` takes it.
   static func take(
     _ name: CanvasHistory.StepName,
     in live: LiveDiagram,
@@ -156,9 +153,6 @@ enum SelectionStage {
     case .changeKind:
       try ArrangeStage.select(["a"], in: live)
       live.changeKind(to: .ellipse)
-    case .changeStatus:
-      try ArrangeStage.select(["a"], in: live)
-      live.changeStatus(to: .new)
     default:
       try await ArrangeStage.take(name, in: live)
     }

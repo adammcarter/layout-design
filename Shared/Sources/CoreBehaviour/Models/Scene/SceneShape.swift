@@ -31,9 +31,6 @@ public struct SceneShape: Equatable, Hashable, Sendable {
   /// The lines of text, in drawing order.
   public var texts: [SceneText]
 
-  /// The badge, if the shape has one.
-  public var badge: SceneBadge?
-
   /// Whether the shape is selected, which the canvas shows with a ring round it. False
   /// unless the scene is marked with `DiagramScene.selecting(_:)`.
   public var isSelected: Bool
@@ -54,7 +51,6 @@ public struct SceneShape: Equatable, Hashable, Sendable {
     hasBase: Bool,
     icon: SceneIcon?,
     texts: [SceneText],
-    badge: SceneBadge?,
     isSelected: Bool = false,
     isResizable: Bool = true,
   ) {
@@ -67,7 +63,6 @@ public struct SceneShape: Equatable, Hashable, Sendable {
     self.hasBase = hasBase
     self.icon = icon
     self.texts = texts
-    self.badge = badge
     self.isSelected = isSelected
     self.isResizable = isResizable
   }

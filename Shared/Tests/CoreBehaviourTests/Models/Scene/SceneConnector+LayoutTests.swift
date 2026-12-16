@@ -14,7 +14,6 @@ struct SceneConnectorLayoutTests {
     #expect(connector.startHead == nil)
     #expect(connector.endHead == nil)
     #expect(connector.label == nil)
-    #expect(connector.badge == nil)
   }
 
   @Test(arguments: [ConnectorHead.filled, .open])
@@ -105,7 +104,6 @@ struct SceneConnectorLayoutTests {
             role: .connectorLabel,
             frame: Rect(x: 182.5, y: 13.5, width: 35, height: 13),
             isCentered: true,
-            isStruckThrough: false,
           ),
         ],
       ),
@@ -154,32 +152,6 @@ struct SceneConnectorLayoutTests {
 
     #expect(label.frame.size.width == 254)
     #expect(label.texts.first?.frame.size.width == 240)
-  }
-
-  @Test
-  func `a badge sits right after the label`() throws {
-    var stored = try Sample.connector("c", from: "a", to: "b", label: "calls")
-    stored.badge = Sample.badge
-
-    let connector = try Sample.sceneConnector(stored)
-
-    #expect(
-      connector.badge == SceneBadge(
-        text: "NEW",
-        color: Sample.badge.color,
-        frame: Rect(x: 228.5, y: 12.5, width: 33, height: 15),
-      ),
-    )
-  }
-
-  @Test
-  func `a badge with no label sits on the middle of the line`() throws {
-    var stored = try Sample.connector("c", from: "a", to: "b")
-    stored.badge = Sample.badge
-
-    let connector = try Sample.sceneConnector(stored)
-
-    #expect(connector.badge?.frame == Rect(x: 183.5, y: 12.5, width: 33, height: 15))
   }
 
   @Test

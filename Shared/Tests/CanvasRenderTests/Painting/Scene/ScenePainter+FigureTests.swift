@@ -192,7 +192,6 @@ struct ScenePainterFigureTests {
       role: .subtitle,
       frame: Rect(x: 22, y: 14, width: 76, height: 16),
       isCentered: false,
-      isStruckThrough: false,
     )
 
     let bitmap = try Self.painted(Self.scene(Self.figure(title: title)), picture: .pending)
@@ -229,7 +228,6 @@ struct ScenePainterFigureTests {
             role: .connectorLabel,
             frame: Rect(x: 32, y: 30, width: 36, height: 16),
             isCentered: true,
-            isStruckThrough: false,
           ),
         ],
       ),

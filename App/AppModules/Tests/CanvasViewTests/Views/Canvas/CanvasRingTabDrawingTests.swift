@@ -37,7 +37,6 @@ struct CanvasRingTabDrawingTests {
       hasBase: true,
       icon: nil,
       texts: [],
-      badge: nil,
     )
     let scene = DiagramScene(shapes: [shape], connectors: [], notes: [], bounds: box)
     let drawing = AtOnceDrawingView(scene: scene)

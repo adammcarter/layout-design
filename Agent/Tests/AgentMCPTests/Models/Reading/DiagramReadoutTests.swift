@@ -8,14 +8,13 @@ import Testing
 struct DiagramReadoutTests {
   @Test
   func `a box reads back in the agent's words`() throws {
-    var api = try ShapePreset.service.makeShape(
+    let api = try ShapePreset.service.makeShape(
       id: identifier("api"),
       title: "Orders API",
       subtitle: "Swift",
       detail: "Takes orders",
       container: identifier("backend"),
     )
-    BadgePreset.new.apply(to: &api)
     let backend = try group("backend")
     let diagram = try Diagram(
       title: "Shop",
@@ -36,7 +35,6 @@ struct DiagramReadoutTests {
       "tech": "Swift",
       "description": "Takes orders",
       "parent": "backend",
-      "status": "new",
     ])
     #expect(try node(0, of: readout) == ["id": "backend", "kind": "group", "name": "Backend"])
   }
@@ -93,8 +91,6 @@ struct DiagramReadoutTests {
       fill: nil,
       outline: DiagramStroke(color: nil, width: 1, pattern: .solid),
       cornerRadius: 0,
-      badge: nil,
-      isCrossedOut: false,
       container: nil,
       position: nil,
       size: nil,
@@ -105,15 +101,14 @@ struct DiagramReadoutTests {
   }
 
   @Test
-  func `arrows read their kind, label, ends, status, and as plain with no preset`() throws {
-    var call = try ConnectorPreset.async.makeConnector(
+  func `arrows read their kind, label, ends, and as plain with no preset`() throws {
+    let call = try ConnectorPreset.async.makeConnector(
       id: identifier("a--b"),
       from: identifier("a"),
       to: identifier("b"),
       label: "orders",
       subtitle: "",
     )
-    BadgePreset.removed.apply(to: &call)
     var line = try ConnectorPreset.plain.makeConnector(
       id: identifier("b--a"),
       from: identifier("b"),
@@ -134,14 +129,7 @@ struct DiagramReadoutTests {
     let edges = DiagramReadout.value(of: diagram).objectValue?["edges"]
 
     #expect(edges == [
-      [
-        "id": "a--b",
-        "from": "a",
-        "to": "b",
-        "kind": "async",
-        "label": "orders",
-        "status": "removed",
-      ],
+      ["id": "a--b", "from": "a", "to": "b", "kind": "async", "label": "orders"],
       ["id": "b--a", "from": "b", "to": "a", "kind": "plain", "arrows": "both"],
     ])
   }

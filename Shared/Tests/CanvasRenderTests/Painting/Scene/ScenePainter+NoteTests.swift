@@ -56,7 +56,6 @@ struct ScenePainterNoteTests {
       role: .note,
       frame: Rect(x: 20, y: 20, width: 60, height: 15),
       isCentered: false,
-      isStruckThrough: false,
     )
 
     let bitmap = try Self.painted([

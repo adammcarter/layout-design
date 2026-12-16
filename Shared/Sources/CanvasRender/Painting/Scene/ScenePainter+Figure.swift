@@ -124,7 +124,6 @@ extension ScenePainter {
             height: lineHeight,
           ),
           isCentered: true,
-          isStruckThrough: false,
         ),
         in: context,
       )

@@ -33,7 +33,6 @@ struct PictureExportGridTests {
       hasBase: true,
       icon: nil,
       texts: [],
-      badge: nil,
     )
     let scene = DiagramScene(shapes: [shape], connectors: [], notes: [], bounds: shape.frame)
 

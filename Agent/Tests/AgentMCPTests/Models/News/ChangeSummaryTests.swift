@@ -71,8 +71,7 @@ struct ChangeSummaryTests {
   }
 
   @Test
-  func `renames, tech, status, groups, arrows, notes, moves and sizes each get their words`(
-  ) throws {
+  func `renames, tech, groups, arrows, notes, moves and sizes each get their words`() throws {
     let seen = try shopDiagram()
     var now = try seen.applying([
       .setTitle("Shop v2"),
@@ -91,7 +90,6 @@ struct ChangeSummaryTests {
       api.title = "Gateway"
       api.subtitle = "Go"
       api.container = nil
-      BadgePreset.new.apply(to: &api)
     }
     var call = try #require(now.connectors.first)
     call.to = try identifier("jobs")
@@ -106,8 +104,7 @@ struct ChangeSummaryTests {
       "direction from down to right",
       "added queue jobs \"Jobs\"",
       """
-      changed api "API": renamed to "Gateway", tech from "Swift" to "Go", status from existing \
-      to new, moved out of shop
+      changed api "API": renamed to "Gateway", tech from "Swift" to "Go", moved out of shop
       """,
       """
       changed arrow web--api: re-pointed from web to jobs (was from web to api), relabelled \
@@ -172,8 +169,8 @@ struct ChangeSummaryTests {
       "arrow style",
       [
         """
-        changed arrow web--api: tech from none to "HTTPS", kind from sync to plain, status from \
-        existing to changed, arrows from end to both
+        changed arrow web--api: tech from none to "HTTPS", kind from sync to plain, arrows \
+        from end to both
         """,
       ]
     ),
@@ -282,7 +279,6 @@ struct ChangeSummaryTests {
       call.subtitle = "HTTPS"
       ConnectorPreset.plain.apply(to: &call)
       ConnectorEnds.both.apply(to: &call)
-      BadgePreset.changed.apply(to: &call)
       return try (shop, shop.applying([.changeConnector(call)]))
     case "arrow added":
       return try (shop, shop.applying([.addConnector(ConnectorPreset.data.makeConnector(

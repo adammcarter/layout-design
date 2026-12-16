@@ -108,7 +108,7 @@ struct DiagramFileTests {
   }
 
   @Test
-  func `empty text, absent values and false flags are left out`() throws {
+  func `empty text, absent values, badges and crossings out are left out`() throws {
     let shape = try Sample.shape("a", form: .rectangle)
 
     let text = try Sample.text(of: Sample.diagram(holding: shape))
@@ -140,14 +140,32 @@ struct DiagramFileTests {
   }
 
   @Test
-  func `a missing crossed-out flag reads as false and a missing optional as nothing`() throws {
+  func `a missing optional reads as nothing`() throws {
     let read = try DiagramFile.decode(Sample.fileText(shapes: [Sample.shapeText()]))
     let shape = try #require(read.shapes.first)
 
-    #expect(!shape.isCrossedOut)
-    #expect(shape.badge == nil)
     #expect(shape.icon == nil)
     #expect(shape.position == nil)
+  }
+
+  @Test
+  func `a file whose items carry a badge or a crossing out opens, and saves without them`() throws {
+    let oldBadge = #","badge":{"text":"NEW","color":"# + Sample.colorText + "}"
+    let plain = Sample.fileText(
+      shapes: [Sample.shapeText()],
+      connectors: [Sample.connectorText()],
+    )
+    let old = Sample.fileText(
+      shapes: [Sample.shapeText(oldBadge + #","crossedOut":true"#)],
+      connectors: [Sample.connectorText(#","badge":"not a badge","crossedOut":1"#)],
+    )
+
+    let read = try DiagramFile.decode(old)
+    let saved = try #require(String(bytes: DiagramFile.encode(read), encoding: .utf8))
+
+    #expect(try read == DiagramFile.decode(plain))
+    #expect(!saved.contains("badge"))
+    #expect(!saved.contains("crossedOut"))
   }
 
   @Test

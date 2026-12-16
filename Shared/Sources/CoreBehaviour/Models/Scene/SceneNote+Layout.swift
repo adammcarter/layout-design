@@ -40,7 +40,6 @@ extension SceneNote {
           height: lineHeight,
         ),
         isCentered: false,
-        isStruckThrough: false,
       )
     }
 

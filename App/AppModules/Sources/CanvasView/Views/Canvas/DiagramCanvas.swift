@@ -108,7 +108,6 @@ private func previewScene(id: ItemIdentifier) -> DiagramScene {
     hasBase: true,
     icon: nil,
     texts: [],
-    badge: nil,
   )
   return DiagramScene(shapes: [shape], connectors: [], notes: [], bounds: shape.frame)
 }

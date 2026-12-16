@@ -8,7 +8,7 @@ import Testing
 /// An item painted at a look, cross-faded, or leaving, is painted in layers no larger than what
 /// it paints reaches, so a change of many items stays cheap; and no pixel of it is lost to that,
 /// faint ones included: thick lines, open heads mitred at their tips, a note's shadow and pin, a
-/// group's title capsule, a badge, a card's picture, at its own size and shrunk. Each is compared
+/// group's title capsule, a card's picture, at its own size and shrunk. Each is compared
 /// with the same item painted plainly in one layer of the test's own, which no area bounds.
 struct ScenePainterLayerAreaTests {
   /// How each item is put through the painter.
@@ -41,7 +41,7 @@ struct ScenePainterLayerAreaTests {
     role: TextRole,
     at frame: Rect,
   ) -> SceneText {
-    SceneText(text: words, role: role, frame: frame, isCentered: true, isStruckThrough: false)
+    SceneText(text: words, role: role, frame: frame, isCentered: true)
   }
 
   /// A head of the kind with its tip at the point, pointing away from the other: 12 long and 12
@@ -88,7 +88,7 @@ struct ScenePainterLayerAreaTests {
       connector(width: width, heads: kind)
     }
   } + [
-    Item(name: "a connector with a label and a badge", id: "c", centre: Point(x: 290, y: 290)) {
+    Item(name: "a connector with a label", id: "c", centre: Point(x: 290, y: 290)) {
       let label = Rect(x: 260, y: 188, width: 70, height: 24)
       let connector = try SceneSample.connector(
         points: route,
@@ -101,11 +101,6 @@ struct ScenePainterLayerAreaTests {
             role: .connectorLabel,
             at: label.insetBy(horizontal: 6, vertical: 4),
           )],
-        ),
-        badge: SceneBadge(
-          text: "3",
-          color: SceneSample.blue,
-          frame: Rect(x: 334, y: 190, width: 22, height: 18),
         ),
       )
       return SceneSample.scene([], connectors: [connector])
@@ -138,16 +133,11 @@ struct ScenePainterLayerAreaTests {
       )]
       return SceneSample.scene([group])
     },
-    Item(name: "a box with a badge and a wide title", id: "a", centre: Point(x: 280, y: 240)) {
+    Item(name: "a box with a wide title", id: "a", centre: Point(x: 280, y: 240)) {
       var box = try SceneSample.shape(
         "a",
         frame: Rect(x: 220, y: 210, width: 120, height: 60),
         outline: SceneSample.line(width: 6),
-      )
-      box.badge = SceneBadge(
-        text: "12",
-        color: SceneSample.blue,
-        frame: Rect(x: 326, y: 198, width: 26, height: 18),
       )
       box.texts = [text(
         "A title wider than its box",

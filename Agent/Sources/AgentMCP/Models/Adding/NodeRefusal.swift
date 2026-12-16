@@ -44,8 +44,6 @@ enum NodeRefusal: Error, Equatable {
       "\"\(word)\" is not a kind of arrow. Use sync, async, data, depends or plain."
     case let .unknownConnectorEnds(word):
       "\"\(word)\" is not a choice of arrowheads. Use end, none or both."
-    case let .unknownBadgePreset(word):
-      "\"\(word)\" is not a status. Use existing, new, changed or removed."
     case let .unknownColorName(word):
       "\"\(word)\" is not a colour. Use one of the colours add_nodes lists."
     }

@@ -56,7 +56,7 @@ extension ScenePainter {
     }
   }
 
-  /// The connector's label on a pill of the canvas colour with no outline, and its badge.
+  /// The connector's label on a pill of the canvas colour with no outline.
   func paintLabel(
     of connector: SceneConnector,
     in context: CGContext,
@@ -72,10 +72,6 @@ extension ScenePainter {
       for text in label.texts {
         paintText(text, in: context)
       }
-    }
-
-    if let badge = connector.badge {
-      paintBadge(badge, in: context)
     }
   }
 

@@ -12,8 +12,6 @@ struct FixedWidthMeasurer: TextMeasuring {
     case .subtitle,
          .frameTitle:
       14
-    case .badge:
-      11
     case .connectorLabel:
       13
     case .connectorSubtitle:

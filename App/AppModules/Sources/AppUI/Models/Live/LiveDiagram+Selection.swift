@@ -3,8 +3,8 @@ import CoreDiagram
 import CorePresets
 
 /// The selection bar's view of the window's diagram: what it offers for the selection, and what
-/// its controls do. A new kind or status is one call through the store and one step, named
-/// Change Kind or Change Status; a refusal or a failed save changes nothing and records nothing.
+/// its controls do. A new kind is one call through the store and one step, named Change Kind;
+/// a refusal or a failed save changes nothing and records nothing.
 extension LiveDiagram {
   /// What the selection bar offers for the selection (`SelectionBarControls`): none, so no
   /// bar, with nothing selected, while a text is edited in place, or while an arrow is armed
@@ -38,36 +38,7 @@ extension LiveDiagram {
 
     var changed = shape
     kind.apply(to: &changed)
-    commitChanges(shapes: [changed], connectors: [], as: .changeKind)
-  }
-
-  /// Gives every selected shape and arrow the status's badge, or takes any badge away for none,
-  /// in one step; notes are left alone and every outline stays as saved. Ignored when nothing
-  /// would change, and unless the bar offers a status and can be used.
-  func changeStatus(to status: BadgePreset?) {
-    guard isBarEnabled, barControls?.offers(.status(status)) == true else {
-      return
-    }
-
-    let shapes = selectedShapes.map { shape in
-      var changed = shape
-      if let status {
-        status.apply(to: &changed)
-      } else {
-        BadgePreset.clear(from: &changed)
-      }
-      return changed
-    }
-    let connectors = selectedConnectors.map { line in
-      var changed = line
-      if let status {
-        status.apply(to: &changed)
-      } else {
-        BadgePreset.clear(from: &changed)
-      }
-      return changed
-    }
-    commitChanges(shapes: shapes, connectors: connectors, as: .changeStatus)
+    commitChanges(shapes: [changed], as: .changeKind)
   }
 
   /// Arms an arrow from the one selected shape (`CanvasSession.armLink(slop:on:)`), at the slop
@@ -86,14 +57,11 @@ extension LiveDiagram {
     session.disarmLink()
   }
 
-  /// What the Edit menu calls a step of the selection bar, Change Kind or Change Status, or of
-  /// the Arrange menu.
+  /// What the Edit menu calls a step of the selection bar, Change Kind, or of the Arrange menu.
   nonisolated static func otherWords(for name: CanvasHistory.StepName) -> String {
     switch name {
     case .changeKind:
       "Change Kind"
-    case .changeStatus:
-      "Change Status"
     default:
       arrangeWords(for: name)
     }
@@ -106,20 +74,12 @@ extension LiveDiagram {
     }
   }
 
-  /// The selected connectors, in the diagram's order.
-  private var selectedConnectors: [DiagramConnector] {
-    diagram.connectors.filter { connector in
-      session.selection.contains(connector.id)
-    }
-  }
-
-  /// Saves the shapes and connectors as changed, with the pins, as one step with the name.
+  /// Saves the shapes as changed, with the pins, as one step with the name.
   private func commitChanges(
     shapes: [DiagramShape],
-    connectors: [DiagramConnector],
     as name: CanvasHistory.StepName,
   ) {
-    let edits = session.changes(shapes: shapes, connectors: connectors, on: baseScene, of: diagram)
+    let edits = session.changes(shapes: shapes, connectors: [], on: baseScene, of: diagram)
     guard !edits.isEmpty else {
       return
     }

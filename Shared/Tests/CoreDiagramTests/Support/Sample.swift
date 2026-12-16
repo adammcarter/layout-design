@@ -36,8 +36,6 @@ enum Sample {
       fill: color,
       outline: stroke,
       cornerRadius: 4,
-      badge: nil,
-      isCrossedOut: false,
       container: container.map(identifier),
       position: nil,
       size: nil,
@@ -59,8 +57,6 @@ enum Sample {
       line: stroke,
       startHead: nil,
       endHead: .filled,
-      badge: nil,
-      isCrossedOut: false,
       presetName: nil,
     )
   }

@@ -5,8 +5,8 @@ extension NoteRoomCheck {
   /// How near a thing may come to a card before it crowds it.
   static let breathingRoom = 8.0
 
-  /// What comes nearer than 8 to the card without lying under it: every box, label, badge
-  /// and title, every card of the notes given, every connector's line, the pins of the notes
+  /// What comes nearer than 8 to the card without lying under it: every box, label and
+  /// title, every card of the notes given, every connector's line, the pins of the notes
   /// given and the outline of every frame that holds shapes; only the item itself aside, so
   /// a line or pin that touches the item crowds the card like any other.
   static func crowding(
@@ -17,7 +17,7 @@ extension NoteRoomCheck {
   ) -> Int {
     let reach = breathingRoom - give
     let near = card.insetBy(horizontal: -reach, vertical: -reach)
-    let walls = boxes(in: scene) + labels(in: scene) + badges(in: scene) + titles(in: scene)
+    let walls = boxes(in: scene) + labels(in: scene) + titles(in: scene)
       + others.map(\.frame)
     let blocks = walls.filter { $0 != item }.count { wall in
       near.intersects(wall) && !covers(card, wall)

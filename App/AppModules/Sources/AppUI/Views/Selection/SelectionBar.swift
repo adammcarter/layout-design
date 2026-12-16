@@ -4,9 +4,9 @@ import SwiftUI
 
 /// The selection bar, the person's place to edit what is selected: a glass capsule of the system's
 /// own controls, built as the zoom pill is, holding the controls `SelectionBarControls` lists:
-/// Kind and Status are menus with the current choice ticked, then a divider, then buttons. Every
-/// control has a tooltip; every button a target 28 by 26 points. While the window is busy every
-/// control is dimmed.
+/// Kind is a menu with the current choice ticked, then a divider, then buttons. Every control has
+/// a tooltip; every button a target 28 by 26 points. While the window is busy every control is
+/// dimmed.
 struct SelectionBar: View {
   let controls: SelectionBarControls
   let isEnabled: Bool
@@ -37,8 +37,6 @@ struct SelectionBar: View {
     switch item {
     case let .kind(choices, current):
       kindMenu(choices, current: current)
-    case let .status(current, isShared):
-      statusMenu(current: isShared ? current : nil, isShared: isShared)
     case .divider:
       Divider()
         .frame(height: 20)
@@ -67,25 +65,6 @@ struct SelectionBar: View {
     }
     .fixedSize()
     .help(SelectionBarAction.kind(.service).help)
-  }
-
-  /// The Status menu: None, New, Changed and Removed, the status the selection shares ticked.
-  private func statusMenu(
-    current: BadgePreset?,
-    isShared: Bool,
-  ) -> some View {
-    Menu {
-      ForEach(SelectionBarControls.statuses, id: \.self) { status in
-        Toggle(SelectionBarControls.title(of: status), isOn: chosen(
-          isShared && current == status,
-          .status(status),
-        ))
-      }
-    } label: {
-      target(SelectionBarAction.statusSymbol)
-    }
-    .fixedSize()
-    .help(SelectionBarAction.status(nil).help)
   }
 
   /// A button that carries the action out.

@@ -2,7 +2,7 @@ import CoreDiagram
 import CoreGeometry
 
 extension SceneShape {
-  /// Lays the shape out inside its frame: icon, texts, badge, and the outline as drawn.
+  /// Lays the shape out inside its frame: icon, texts and outline.
   init(
     laying shape: DiagramShape,
     in frame: Rect,
@@ -27,13 +27,10 @@ extension SceneShape {
       frame: frame,
       cornerRadius: shape.cornerRadius,
       fill: shape.fill,
-      outline: DrawingRules.outline(for: shape),
+      outline: shape.outline,
       hasBase: shape.form != .frame && shape.form != .textOnly,
       icon: icon,
       texts: texts,
-      badge: shape.badge.map { badge in
-        Self.badge(badge, on: frame, measurer: measurer)
-      },
       isResizable: isResizable,
     )
   }
@@ -84,7 +81,6 @@ extension SceneShape {
             height: size.height,
           ),
           isCentered: !hasIcon,
-          isStruckThrough: role == .title && DrawingRules.isTitleStruckThrough(shape),
         ),
       )
     }
@@ -111,23 +107,7 @@ extension SceneShape {
             : size,
         ),
         isCentered: false,
-        isStruckThrough: DrawingRules.isTitleStruckThrough(shape),
       ),
     ]
-  }
-
-  private static func badge(
-    _ badge: DiagramBadge,
-    on frame: Rect,
-    measurer: some TextMeasuring,
-  ) -> SceneBadge {
-    SceneBadge(
-      text: badge.text,
-      color: badge.color,
-      frame: ShapeMetrics.badgeFrame(
-        on: frame,
-        textSize: measurer.size(of: badge.text, role: .badge),
-      ),
-    )
   }
 }

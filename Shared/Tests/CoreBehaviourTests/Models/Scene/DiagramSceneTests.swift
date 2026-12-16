@@ -16,18 +16,7 @@ struct DiagramSceneTests {
   }
 
   @Test
-  func `bounds is the union of every shape and badge`() throws {
-    var badged = try Sample.shape("a", at: Point(x: 0, y: 0), size: Size(width: 100, height: 50))
-    badged.badge = DiagramBadge(text: "NEW", color: Sample.fill)
-    let other = try Sample.shape("b", at: Point(x: 200, y: 100), size: Size(width: 50, height: 50))
-
-    let scene = try Sample.scene([badged, other])
-
-    #expect(scene.bounds == Rect(x: 0, y: -13, width: 250, height: 163))
-  }
-
-  @Test
-  func `bounds without badges is the union of the shapes`() throws {
+  func `bounds is the union of the shapes`() throws {
     let scene = try Sample.scene([
       Sample.shape("a", at: Point(x: -10, y: 5), size: Size(width: 50, height: 50)),
       Sample.shape("b", at: Point(x: 30, y: 80), size: Size(width: 100, height: 40)),

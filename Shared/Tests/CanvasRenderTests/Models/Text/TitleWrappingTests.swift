@@ -35,8 +35,6 @@ struct TitleWrappingTests {
         pattern: .solid,
       ),
       cornerRadius: 12,
-      badge: nil,
-      isCrossedOut: false,
       container: nil,
       position: DiagramPosition(point: .zero, isPlacedByPerson: true),
       size: nil,

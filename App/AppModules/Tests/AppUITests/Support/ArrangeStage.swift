@@ -28,8 +28,6 @@ enum ArrangeStage {
       fill: nil,
       outline: DiagramStroke(color: nil, width: 1, pattern: .dashed),
       cornerRadius: 12,
-      badge: nil,
-      isCrossedOut: false,
       container: nil,
       position: nil,
       size: nil,

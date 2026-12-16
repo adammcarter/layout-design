@@ -1,8 +1,8 @@
 import CoreDiagram
 
 /// What the person changed between the diagram a reader last saw and the diagram now, as a few
-/// short lines in the agent's words: net, not a log. Items are named by id and name, kinds,
-/// statuses and colours by their preset words, and a move never by its coordinates. A change
+/// short lines in the agent's words: net, not a log. Items are named by id and name, kinds
+/// and colours by their preset words, and a move never by its coordinates. A change
 /// made by layout alone is not told.
 enum ChangeSummary {
   /// The most lines told; past it, the last line says how many more there are.

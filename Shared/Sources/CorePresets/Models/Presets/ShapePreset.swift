@@ -72,8 +72,7 @@ public enum ShapePreset: Hashable, Sendable, CaseIterable {
     self = preset
   }
 
-  /// A new shape in this preset's look, with no badge, not crossed out, and no position or
-  /// size yet.
+  /// A new shape in this preset's look, with no position or size yet.
   public func makeShape(
     id: ItemIdentifier,
     title: String,
@@ -91,8 +90,6 @@ public enum ShapePreset: Hashable, Sendable, CaseIterable {
       fill: Palette.fill(for: self),
       outline: Palette.outline(for: self),
       cornerRadius: Palette.cornerRadius(for: self),
-      badge: nil,
-      isCrossedOut: false,
       container: container,
       position: nil,
       size: nil,

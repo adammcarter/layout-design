@@ -121,8 +121,7 @@ extension ScenePainter {
   /// before it bevels a join instead.
   private static let mitreLimit = 10.0
 
-  /// The rectangles a connector paints in: its route grown by its reach, its label and its
-  /// badge.
+  /// The rectangles a connector paints in: its route grown by its reach and its label.
   static func rects(of connector: SceneConnector?) -> [Rect?] {
     guard let connector else {
       return []
@@ -131,7 +130,6 @@ extension ScenePainter {
     return [
       box(round: connector.points, reaching: reach(of: connector)),
       connector.label?.frame,
-      connector.badge?.frame,
     ] + (connector.label?.texts.map(\.frame) ?? [])
   }
 
@@ -150,7 +148,7 @@ extension ScenePainter {
   }
 
   /// The rectangles a shape paints in: its frame, which its outline is drawn inside, its icon,
-  /// its texts, a frame title with its capsule, and its badge.
+  /// its texts and a frame title with its capsule.
   static func rects(of shape: SceneShape?) -> [Rect?] {
     guard let shape else {
       return []
@@ -161,7 +159,7 @@ extension ScenePainter {
         ? text.frame.insetBy(horizontal: -frameTitleRoom.across, vertical: -frameTitleRoom.down)
         : text.frame
     }
-    return [shape.frame, shape.icon?.frame, shape.badge?.frame] + texts
+    return [shape.frame, shape.icon?.frame] + texts
   }
 
   /// The rectangles a figure paints in: its card, which its outline is drawn inside and its

@@ -227,7 +227,6 @@ struct ScenePainterConnectorTests {
           role: .connectorLabel,
           frame: Rect(x: 27, y: 22, width: 46, height: 16),
           isCentered: true,
-          isStruckThrough: false,
         ),
       ],
     )
@@ -250,25 +249,5 @@ struct ScenePainterConnectorTests {
 
     #expect(inked.count > 20)
     #expect(bitmap.pixel(x: 24, y: 30).isClose(to: Self.canvas))
-  }
-
-  @Test
-  func `a connector's badge is painted in the badge's colour`() throws {
-    let badge = SceneBadge(
-      text: "",
-      color: SceneSample.blue,
-      frame: Rect(x: 40, y: 22, width: 30, height: 16),
-    )
-
-    let bitmap = try Self.painted([
-      SceneSample.connector(
-        points: [Point(x: 10, y: 30), Point(x: 90, y: 30)],
-        line: SceneSample.line(width: 4),
-        badge: badge,
-      ),
-    ])
-
-    #expect(bitmap.pixel(x: 55, y: 30) == Self.blue)
-    #expect(bitmap.pixel(x: 20, y: 30) == Self.red)
   }
 }

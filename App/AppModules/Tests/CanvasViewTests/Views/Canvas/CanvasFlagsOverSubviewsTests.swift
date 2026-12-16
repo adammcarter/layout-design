@@ -31,7 +31,6 @@ struct CanvasFlagsOverSubviewsTests {
       hasBase: true,
       icon: nil,
       texts: [],
-      badge: nil,
     )
   }
 

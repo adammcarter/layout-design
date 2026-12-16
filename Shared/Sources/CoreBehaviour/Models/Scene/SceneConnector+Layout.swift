@@ -3,8 +3,8 @@ import CoreGeometry
 import CoreLayout
 
 extension SceneConnector {
-  /// Everything a connector draws that takes up room: its corners and heads as points, its
-  /// label and its badge.
+  /// Everything a connector draws that takes up room: its corners and heads as points, and its
+  /// label.
   var drawnFrames: [Rect] {
     let heads = [startHead, endHead].compactMap(\.self).flatMap { head in
       [head.tip, head.leftCorner, head.rightCorner]
@@ -13,11 +13,11 @@ extension SceneConnector {
       Rect(origin: point, size: .zero)
     }
 
-    return spots + [label?.frame, badge?.frame].compactMap(\.self)
+    return spots + [label?.frame].compactMap(\.self)
   }
 
-  /// Lays the connector out along its route between its two shapes: the line, the heads,
-  /// the label and the badge.
+  /// Lays the connector out along its route between its two shapes: the line, the heads and
+  /// the label.
   init(
     laying connector: DiagramConnector,
     along route: Route,
@@ -26,22 +26,18 @@ extension SceneConnector {
     measurer: some TextMeasuring,
   ) {
     let points = Self.meetingOutlines(route.points, from: start, to: end)
-    let label = Self.label(of: connector, at: route.labelPoint, measurer: measurer)
 
     self.init(
       id: connector.id,
       points: points,
-      line: DrawingRules.line(for: connector),
+      line: connector.line,
       startHead: connector.startHead.flatMap { head in
         Self.head(head, along: points.reversed())
       },
       endHead: connector.endHead.flatMap { head in
         Self.head(head, along: points)
       },
-      label: label,
-      badge: connector.badge.map { badge in
-        Self.badge(badge, after: label, at: route.labelPoint, measurer: measurer)
-      },
+      label: Self.label(of: connector, at: route.labelPoint, measurer: measurer),
     )
     labelPoint = route.labelPoint
   }
@@ -147,8 +143,6 @@ extension SceneConnector {
         role: line.1,
         frame: Rect(x: point.x - width / 2, y: top, width: width, height: size.height),
         isCentered: true,
-        isStruckThrough: line.1 == .connectorLabel
-          && DrawingRules.isLabelStruckThrough(connector),
       )
     }
 
@@ -156,28 +150,6 @@ extension SceneConnector {
       frame: frame,
       cornerRadius: min(frame.size.height / 2, ConnectorMetrics.labelCornerRadius),
       texts: texts,
-    )
-  }
-
-  /// The badge right after the label, or centred on the point when there is no label.
-  private static func badge(
-    _ badge: DiagramBadge,
-    after label: SceneLabel?,
-    at point: Point,
-    measurer: some TextMeasuring,
-  ) -> SceneBadge {
-    let size = ShapeMetrics.badgeSize(textSize: measurer.size(of: badge.text, role: .badge))
-    let left = label.map { label in
-      label.frame.maxX + ConnectorMetrics.badgeGap
-    } ?? point.x - size.width / 2
-
-    return SceneBadge(
-      text: badge.text,
-      color: badge.color,
-      frame: Rect(
-        origin: Point(x: left, y: point.y - size.height / 2),
-        size: size,
-      ),
     )
   }
 }

@@ -11,7 +11,6 @@ struct EdgeRequest: Equatable {
   let preset: ConnectorPreset
   let label: String
   let tech: String
-  let status: BadgePreset?
   let ends: ConnectorEnds?
 
   init(_ fields: [String: Value]) throws(EdgeRefusal) {
@@ -22,7 +21,6 @@ struct EdgeRequest: Equatable {
 
     do throws(PresetError) {
       preset = try ConnectorPreset(word: fields["kind"]?.stringValue ?? "")
-      status = try fields["status"]?.stringValue.flatMap(StatusWord.badge(for:))
       ends = try fields["arrows"]?.stringValue.map(ConnectorEnds.init(word:))
     } catch {
       throw .unknownWord(error)
@@ -45,7 +43,7 @@ struct EdgeRequest: Equatable {
     )
   }
 
-  /// The connector the arrow stands for, in its kind's look, with its status and arrowheads.
+  /// The connector the arrow stands for, in its kind's look, with its arrowheads.
   func makeConnector(id: ItemIdentifier) throws(DiagramError) -> DiagramConnector {
     var connector = try preset.makeConnector(
       id: id,
@@ -54,7 +52,6 @@ struct EdgeRequest: Equatable {
       label: label,
       subtitle: tech,
     )
-    StatusWord.apply(status, to: &connector)
     ends?.apply(to: &connector)
     return connector
   }

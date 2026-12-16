@@ -38,29 +38,28 @@ struct AgentToolRunnerUpdateEdgeTests {
   }
 
   @Test
-  func `label, tech, status and ends change, and the id stays`() async throws {
+  func `label, tech and ends change, and the id stays`() async throws {
     let project = try project(holding: shopDiagram(), as: "shop")
     let runner = makeRunner(project: project.url)
 
     let result = try await runner.run(toolName: "update_edge", arguments: [
       "diagram": "shop", "id": "web--api", "from": "api", "to": "web", "label": "replies",
-      "tech": "gRPC", "status": "changed",
+      "tech": "gRPC",
     ])
 
     #expect(try text(of: result) == "Changed web--api in shop.")
     let edges = try await readout("shop", with: runner)["edges"]
     #expect(edges == [[
       "id": "web--api", "from": "api", "to": "web", "kind": "sync", "label": "replies",
-      "tech": "gRPC", "status": "changed",
+      "tech": "gRPC",
     ]])
   }
 
   @Test
-  func `only what is given changes: a new kind keeps the label, tech and status`() async throws {
+  func `only what is given changes: a new kind keeps the label and tech`() async throws {
     var start = try shopDiagram()
     var call = try #require(start.connectors.first)
     call.subtitle = "HTTPS"
-    BadgePreset.new.apply(to: &call)
     start = try start.applying([.changeConnector(call)])
     let project = try project(holding: start, as: "shop")
     let runner = makeRunner(project: project.url)
@@ -73,7 +72,7 @@ struct AgentToolRunnerUpdateEdgeTests {
     let edges = try await readout("shop", with: runner)["edges"]
     #expect(edges == [[
       "id": "web--api", "from": "web", "to": "api", "kind": "async", "label": "orders",
-      "tech": "HTTPS", "status": "new",
+      "tech": "HTTPS",
     ]])
   }
 
@@ -95,31 +94,11 @@ struct AgentToolRunnerUpdateEdgeTests {
 
     let result = try await runner.run(
       toolName: "update_edge",
-      arguments: ["diagram": "shop", "id": "api--web", "status": "new"],
+      arguments: ["diagram": "shop", "id": "api--web", "tech": "AMQP"],
     )
 
     #expect(result.isError != true)
-    #expect(try BadgePreset(describing: #require(savedDiagram("shop", in: project.url).connectors
-        .last)) == .new)
-  }
-
-  @Test
-  func `status existing takes the badge away`() async throws {
-    var start = try shopDiagram()
-    var call = try #require(start.connectors.first)
-    BadgePreset.removed.apply(to: &call)
-    start = try start.applying([.changeConnector(call)])
-    let project = try project(holding: start, as: "shop")
-    let runner = makeRunner(project: project.url)
-
-    _ = try await runner.run(
-      toolName: "update_edge",
-      arguments: ["diagram": "shop", "id": "web--api", "status": "existing"],
-    )
-
-    let saved = try #require(savedDiagram("shop", in: project.url).connectors.first)
-    #expect(saved.badge == nil)
-    #expect(!saved.isCrossedOut)
+    #expect(try savedDiagram("shop", in: project.url).connectors.last?.subtitle == "AMQP")
   }
 
   @Test

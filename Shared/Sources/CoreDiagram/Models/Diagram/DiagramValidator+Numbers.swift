@@ -53,7 +53,6 @@ extension DiagramValidator {
       (.outlineColor, isValid(shape.outline.color)),
       (.outlineWidth, isValidLength(shape.outline.width)),
       (.cornerRadius, isValidLength(shape.cornerRadius)),
-      (.badgeColor, isValid(shape.badge)),
       (.position, isValid(shape.position)),
       (.size, isValid(shape.size)),
     ]
@@ -65,7 +64,6 @@ extension DiagramValidator {
     let checks: [(field: NumberField, isValid: Bool)] = [
       (.lineColor, isValid(connector.line.color)),
       (.lineWidth, isValidLength(connector.line.width)),
-      (.badgeColor, isValid(connector.badge)),
     ]
 
     return checks.first { !$0.isValid }?.field
@@ -80,14 +78,6 @@ extension DiagramValidator {
       && isUnitValue(color.green)
       && isUnitValue(color.blue)
       && isUnitValue(color.opacity)
-  }
-
-  private func isValid(_ badge: DiagramBadge?) -> Bool {
-    guard let badge else {
-      return true
-    }
-
-    return isValid(badge.color)
   }
 
   private func isValid(_ position: DiagramPosition?) -> Bool {

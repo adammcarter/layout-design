@@ -56,8 +56,8 @@ extension AgentToolCatalogue {
     description: """
     Changes one box, group or plain shape: only the fields given change. Its id never changes, \
     even on a rename, and where it is and its size stay as they are. parent null or "" takes \
-    it out of its group; status existing takes its badge away. A box takes no color and a \
-    plain shape no tech. It answers with the id it changed.
+    it out of its group. A box takes no color and a plain shape no tech. It answers with the \
+    id it changed.
     """,
     inputSchema: schema(
       properties: nodeFields.merging([

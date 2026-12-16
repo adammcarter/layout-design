@@ -45,8 +45,6 @@ struct LiveDiagramTypingTests {
           fill: nil,
           outline: DiagramStroke(color: nil, width: 0, pattern: .solid),
           cornerRadius: 0,
-          badge: nil,
-          isCrossedOut: false,
           container: nil,
           position: DiagramPosition(point: Point(x: 0, y: 200), isPlacedByPerson: true),
           size: nil,

@@ -62,7 +62,6 @@ struct SceneDrawingViewTests {
       hasBase: false,
       icon: nil,
       texts: [],
-      badge: nil,
       isSelected: true,
     )
     let scene = DiagramScene(shapes: [box], connectors: [], notes: [], bounds: box.frame)

@@ -230,7 +230,7 @@ struct CanvasHistoryTests {
       return try [.resize(Sample.identifier("a"), to: Size(width: 160, height: 90))] + pins
     case .connect:
       return try [.addConnector(Sample.connector("a--b", from: "a", to: "b"))] + pins
-    case .typing, .changeKind, .changeStatus:
+    case .typing, .changeKind:
       return try [.changeShape(Sample.shape("a", title: "Typed"))] + pins
     case .delete, .cut:
       return try [.remove(Sample.identifier("c"))] + pins.dropLast()
@@ -268,7 +268,6 @@ struct CanvasHistoryTests {
       .ungroup,
       .tidyUp,
       .changeKind,
-      .changeStatus,
     ],
   )
   func `redo hands out exactly the edits that were applied, for a move, a resize and a connect`(

@@ -53,7 +53,6 @@ Some things boxes and arrows cannot say: a sequence of calls, a state machine, a
 - Use a group for a real boundary: a service, a team, a network. Do not group for tidiness.
 - Every arrow but a plain one has a label that says what flows or why, as a verb phrase: "places order", "reads stock".
 - Pick the direction the flow reads in: `down` for layers, `right` for a pipeline.
-- Mark a proposed change with a status of `new`, `changed` or `removed`. Leave status out of a plain drawing.
 - Put an open question in a note pinned to the box or arrow it is about, not in the chat.
 
 ## Kinds

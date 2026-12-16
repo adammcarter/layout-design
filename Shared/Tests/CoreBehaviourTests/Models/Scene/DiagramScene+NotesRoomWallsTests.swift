@@ -4,7 +4,7 @@ import CoreGeometry
 import Testing
 
 /// What else a note with no saved place keeps off: a parked note, a saved note's pin, a
-/// frame that holds nothing, badges, a frame's border and a connector's line.
+/// frame that holds nothing, a frame's border and a connector's line.
 struct DiagramSceneNotesRoomWallsTests {
   private static let boxSize = Size(width: 100, height: 40)
 
@@ -82,48 +82,6 @@ struct DiagramSceneNotesRoomWallsTests {
     #expect(!NoteRoomCheck.covers(note.frame, empty))
     #expect(NoteRoomCheck.coversNothingHard(note, in: scene))
     #expect(try NoteRoomCheck.isBeside(note.frame, Self.frame(of: "a", in: scene)))
-  }
-
-  @Test
-  func `a note on a shape with a badge covers no badge, its own item's included`() throws {
-    var item = try Sample.box("a", x: 100, y: 100)
-    item.badge = Sample.badge
-    var other = try Sample.box("c", x: 200, y: 85)
-    other.badge = Sample.badge
-    let scene = try Sample.scene(
-      [item, other],
-      connectors: [],
-      notes: [Sample.note("n", pinnedTo: "a")],
-    )
-    let note = try Self.note("n", in: scene)
-    let badges = NoteRoomCheck.badges(in: scene)
-
-    #expect(badges.count == 2)
-    #expect(!badges.contains { badge in
-      NoteRoomCheck.covers(note.frame, badge)
-    })
-    #expect(NoteRoomCheck.coversNothingHard(note, in: scene))
-    #expect(try NoteRoomCheck.isBeside(note.frame, Self.frame(of: "a", in: scene)))
-  }
-
-  @Test
-  func `a note near a connector's badge keeps off it`() throws {
-    var connector = try Sample.connector("c", from: "a", to: "b", label: "calls")
-    connector.badge = Sample.badge
-    let scene = try Sample.scene(
-      [Sample.box("a", x: 0), Sample.box("b", x: 700), Sample.box("d", x: 430, y: 60)],
-      connectors: [connector],
-      notes: [Sample.note("n", pinnedTo: "d")],
-    )
-    let note = try Self.note("n", in: scene)
-    let badges = NoteRoomCheck.badges(in: scene)
-
-    #expect(badges.count == 1)
-    #expect(!badges.contains { badge in
-      NoteRoomCheck.covers(note.frame, badge)
-    })
-    #expect(NoteRoomCheck.coversNothingHard(note, in: scene))
-    #expect(try NoteRoomCheck.isBeside(note.frame, Self.frame(of: "d", in: scene)))
   }
 
   @Test

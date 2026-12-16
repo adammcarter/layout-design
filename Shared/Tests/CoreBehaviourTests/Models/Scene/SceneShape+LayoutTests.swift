@@ -98,7 +98,7 @@ struct SceneShapeLayoutTests {
 
   @Test
   func `a frame shows its title in a label above its corner, and nothing else`() throws {
-    var shape = try Sample.shape(
+    let shape = try Sample.shape(
       "group",
       form: .frame,
       title: "Group",
@@ -107,7 +107,6 @@ struct SceneShapeLayoutTests {
       at: Point(x: 100, y: 100),
       size: Size(width: 300, height: 200),
     )
-    shape.badge = nil
 
     let scene = try Sample.sceneShape(shape)
 
@@ -118,7 +117,6 @@ struct SceneShapeLayoutTests {
         role: .frameTitle,
         frame: Rect(x: 100 + 10 + 8, y: 100 - 10 + 3, width: 35, height: 14),
         isCentered: false,
-        isStruckThrough: false,
       ),
     ])
   }
@@ -134,23 +132,8 @@ struct SceneShapeLayoutTests {
         role: .frameTitle,
         frame: Rect(x: 10 + 8, y: -10 + 3, width: 40, height: 14),
         isCentered: false,
-        isStruckThrough: false,
       ),
     ])
-  }
-
-  @Test
-  func `a badge rises above the top edge near the right edge`() throws {
-    var shape = try Sample.shape("a", at: .zero, size: Size(width: 100, height: 50))
-    shape.badge = DiagramBadge(text: "NEW", color: Sample.fill)
-
-    let badge = try #require(Sample.sceneShape(shape).badge)
-
-    #expect(badge == SceneBadge(
-      text: "NEW",
-      color: Sample.fill,
-      frame: Rect(x: 100 - 8 - 33, y: -13, width: 21 + 12, height: 11 + 4),
-    ))
   }
 
   @Test(

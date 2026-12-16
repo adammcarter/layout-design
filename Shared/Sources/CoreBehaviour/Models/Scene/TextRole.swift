@@ -9,9 +9,6 @@ public enum TextRole: Equatable, Hashable, Sendable {
   /// A frame's title, in a label above its top-left corner.
   case frameTitle
 
-  /// A badge's text.
-  case badge
-
   /// A connector's label.
   case connectorLabel
 

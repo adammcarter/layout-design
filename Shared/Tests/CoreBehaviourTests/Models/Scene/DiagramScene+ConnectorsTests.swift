@@ -163,15 +163,14 @@ struct DiagramSceneConnectorsTests {
   }
 
   @Test
-  func `bounds take in a connector's line, heads, label and badge`() throws {
-    var looping = try Sample.connector("c", from: "a", to: "a", label: "retries")
-    looping.badge = Sample.badge
+  func `bounds take in a connector's line, heads and label`() throws {
+    let looping = try Sample.connector("c", from: "a", to: "a", label: "retries")
 
     let scene = try Sample.scene(
       [Sample.shape("a", at: .zero, size: Size(width: 100, height: 80))],
       connectors: [looping],
     )
 
-    #expect(scene.bounds == Rect(x: 0, y: -32.5, width: 168.5, height: 112.5))
+    #expect(scene.bounds == Rect(x: 0, y: -32.5, width: 131.5, height: 112.5))
   }
 }

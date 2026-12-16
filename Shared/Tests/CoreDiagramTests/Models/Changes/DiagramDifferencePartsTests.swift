@@ -12,8 +12,6 @@ struct DiagramDifferencePartsTests {
     let change: @Sendable (inout Item) throws -> Void
   }
 
-  static let badge = DiagramBadge(text: "New", color: Sample.color)
-
   static let shapeCases: [Case<DiagramShape>] = [
     Case(testDescription: "title", parts: .text) { $0.title = "Renamed" },
     Case(testDescription: "subtitle", parts: .text) { $0.subtitle = "Go" },
@@ -23,8 +21,6 @@ struct DiagramDifferencePartsTests {
     Case(testDescription: "fill", parts: .style) { $0.fill = nil },
     Case(testDescription: "outline", parts: .style) { $0.outline.width = 3 },
     Case(testDescription: "corner radius", parts: .style) { $0.cornerRadius = 12 },
-    Case(testDescription: "badge", parts: .style) { $0.badge = badge },
-    Case(testDescription: "crossed out", parts: .style) { $0.isCrossedOut = true },
     Case(testDescription: "preset name", parts: .style) { shape in
       shape.presetName = try PresetName(validating: "service")
     },
@@ -51,8 +47,6 @@ struct DiagramDifferencePartsTests {
     Case(testDescription: "line", parts: .style) { $0.line.pattern = .dashed },
     Case(testDescription: "start head", parts: .style) { $0.startHead = .open },
     Case(testDescription: "end head", parts: .style) { $0.endHead = nil },
-    Case(testDescription: "badge", parts: .style) { $0.badge = badge },
-    Case(testDescription: "crossed out", parts: .style) { $0.isCrossedOut = true },
     Case(testDescription: "preset name", parts: .style) { connector in
       connector.presetName = try PresetName(validating: "sync")
     },

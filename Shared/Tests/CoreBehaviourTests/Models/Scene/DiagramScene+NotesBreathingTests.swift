@@ -82,20 +82,6 @@ struct DiagramSceneNotesBreathingTests {
   }
 
   @Test
-  func `a lone note above a shape with a badge stays at its spot, 11 from the badge`() throws {
-    var item = try Sample.box("a", x: 100, y: 100)
-    item.badge = Sample.badge
-    let scene = try Sample.scene([item], connectors: [], notes: [Sample.note("n", pinnedTo: "a")])
-    let note = try Self.note("n", in: scene)
-    let frame = try #require(Sample.frames(in: scene)["a"])
-    let badge = try #require(NoteRoomCheck.badges(in: scene).first)
-
-    #expect(note.frame == Rect(x: 100, y: 43, width: 220, height: 33))
-    #expect(badge.minY - note.frame.maxY == 11)
-    #expect(NoteRoomCheck.crowding(of: note, item: frame, in: scene) == 0)
-  }
-
-  @Test
   func `two notes on one item with nothing in the way still stack 8 apart`() throws {
     let scene = try Sample.scene(
       [Sample.box("a", x: 100, y: 100)],

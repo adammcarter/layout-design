@@ -37,7 +37,6 @@ struct CanvasMotionAlteredTests {
             role: .connectorLabel,
             frame: frame,
             isCentered: true,
-            isStruckThrough: false,
           )],
         )
       },

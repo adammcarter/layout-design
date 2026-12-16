@@ -52,11 +52,10 @@ extension AgentToolCatalogue {
     description: """
     Reads a diagram as it is saved now, the person's edits included, in words, as compact \
     JSON: its title and direction; every box, group and plain shape (id, kind, name, tech, \
-    description, parent, status, color); every arrow (id, from, to, kind, label, tech, arrows, \
-    status); every note (id, text, about); and, when there are any, every Mermaid block under \
-    mermaid (id, title, source). A field with no value is left out, so a status left out is \
-    existing and arrows left out is end. It NEVER gives positions or sizes: the app places \
-    things, and where the person put them is theirs.
+    description, parent, color); every arrow (id, from, to, kind, label, tech, arrows); every \
+    note (id, text, about); and, when there are any, every Mermaid block under mermaid (id, \
+    title, source). A field with no value is left out, so arrows left out is end. It NEVER \
+    gives positions or sizes: the app places things, and where the person put them is theirs.
     """,
     inputSchema: schema(
       properties: ["diagram": diagramName],

@@ -46,13 +46,6 @@ extension ChangeSummary {
         .append(after.detail
           .isEmpty ? "description removed" : "description \(quoted(after.detail))")
     }
-    let statuses = (
-      status(of: BadgePreset(describing: before)),
-      status(of: BadgePreset(describing: after)),
-    )
-    if statuses.0 != statuses.1 {
-      styles.append("status " + fromTo(statuses.0, statuses.1))
-    }
     let colours = (colour(of: before), colour(of: after))
     if colours.0 != colours.1 {
       styles.append("colour " + fromTo(colours.0, colours.1))
@@ -96,10 +89,6 @@ extension ChangeSummary {
 
   private static func named(_ shape: DiagramShape) -> String {
     shape.title.isEmpty ? shape.id.rawValue : "\(shape.id.rawValue) \(quoted(shape.title))"
-  }
-
-  private static func status(of badge: BadgePreset?) -> String {
-    badge?.word ?? "existing"
   }
 
   private static func colour(of shape: DiagramShape) -> String {
@@ -149,13 +138,6 @@ extension ChangeSummary {
     let kinds = (kind(of: before), kind(of: after))
     if kinds.0 != kinds.1 {
       styles.append("kind " + fromTo(kinds.0, kinds.1))
-    }
-    let statuses = (
-      status(of: BadgePreset(describing: before)),
-      status(of: BadgePreset(describing: after)),
-    )
-    if statuses.0 != statuses.1 {
-      styles.append("status " + fromTo(statuses.0, statuses.1))
     }
     let heads = (ends(of: before), ends(of: after))
     if heads.0 != heads.1 {
