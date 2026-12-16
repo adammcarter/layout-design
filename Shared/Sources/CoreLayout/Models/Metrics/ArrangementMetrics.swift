@@ -53,8 +53,15 @@ enum ArrangementMetrics {
   /// floor.
   static let reorderSlack = 0.001
 
-  /// The shape parts are packed towards: width over height.
+  /// The shape parts are packed towards, and long ranks are wrapped towards: width over
+  /// height.
   static let packedShape = 1.6
+
+  /// The most boxes a rank may hold and never be wrapped onto more than one line.
+  static let longestUnwrappedRank = 8
+
+  /// The rounding a wrapped line is allowed past the reach it is wrapped at.
+  static let wrapSlack = 0.5
 
   /// How many times the ranks are swept to untangle their links, at most.
   static let orderingSweeps = 24
