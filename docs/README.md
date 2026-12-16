@@ -18,5 +18,6 @@ How layout-design v1 works. Each doc describes its area as it is now.
 | [document.md](document.md) | How the Mac's document system owns the file: saving, undo, reloading |
 | [canvas-interaction.md](canvas-interaction.md) | Selecting, dragging, resizing, connecting, undo history |
 | [snapping.md](snapping.md) | Snapping a drag to other boxes and to the grid, and the View menu items that switch each |
+| [quick-look.md](quick-look.md) | The Quick Look preview and thumbnail extensions, and the shared picture maker they use |
 | [canvas-commands.md](canvas-commands.md) | Text editing, the Edit menu, clipboard, insert, the edit bar, Arrange, Export |
 | [building-and-testing.md](building-and-testing.md) | Building, testing and linting, and the Xcode server's pitfalls |

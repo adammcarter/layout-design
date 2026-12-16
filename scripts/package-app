@@ -3,12 +3,13 @@
 #
 # Takes an app and a canvas that Xcode built, and the Agent Skills folders, and writes to the
 # output folder a copy of the app with the tool at Contents/Helpers/canvas and the skills at
-# Contents/Resources/skills, signed: the helper first, with the hardened
-# runtime and no entitlements (so no sandbox), then the app, keeping its own entitlements.
+# Contents/Resources/skills, signed: the Quick Look extensions in Contents/PlugIns, each keeping its
+# own sandbox entitlements, then the helper, with the hardened runtime and no entitlements (so no
+# sandbox), then the app, keeping its own entitlements.
 # The helper uses the app's own Contents/Resources/Shared_MermaidRender.bundle; no second copy
 # is made. It builds nothing: building stays in Xcode.
 #
-# Then it checks the copy: the signature, one Mermaid bundle, every skill folder with its
+# Then it checks the copy: the signature, both Quick Look extensions sandboxed, one Mermaid bundle, every skill folder with its
 # SKILL.md, the helper's version against the app's, and that the helper answers MCP and draws
 # a Mermaid block from inside the app.
 
@@ -18,6 +19,8 @@ readonly helper_identifier="com.adammcarter.LayoutDesign.canvas"
 readonly library="Shared_MermaidRender.bundle"
 # The tools canvas mcp serves (docs/agent-tool.md). Change it when a tool is added or removed.
 readonly expected_tools=14
+# The Quick Look extensions Xcode embeds in Contents/PlugIns (docs/quick-look.md).
+readonly expected_plugins=("QuickLookPreview.appex" "QuickLookThumbnail.appex")
 
 usage() {
   cat <<'EOF'
@@ -71,6 +74,10 @@ done
 [[ -f "$canvas" && -x "$canvas" ]] || fail "no built canvas program at $canvas"
 [[ -d "$app/Contents/Resources/$library" ]] ||
   fail "the app has no $library in Contents/Resources; build it again in Xcode"
+for plugin in "${expected_plugins[@]}"; do
+  [[ -d "$app/Contents/PlugIns/$plugin" ]] ||
+    fail "the app has no $plugin in Contents/PlugIns; build it again in Xcode"
+done
 [[ ! -e "$app/Contents/Helpers" ]] || fail "the app at $app already has a Contents/Helpers folder"
 [[ ! -e "$app/Contents/Resources/skills" ]] ||
   fail "the app at $app already has a Contents/Resources/skills folder"
@@ -114,13 +121,14 @@ ditto "$skills" "$packaged/Contents/Resources/skills"
 echo "==> Signing"
 codesign -d --entitlements - --xml "$app" >"$work/app.entitlements" 2>/dev/null
 app_options=()
-if codesign -dv "$app" 2>&1 | grep -q 'flags=.*runtime'; then
+if codesign -dv "$app" 2>&1 | grep 'flags=.*runtime' >/dev/null; then
   app_options=(--options runtime)
 fi
 main_executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$packaged/Contents/Info.plist")"
 
-# Inside out: other code in the app, then the helper, then the app.
-for nested in "$packaged"/Contents/MacOS/* "$packaged"/Contents/Frameworks/*; do
+# Inside out: other code in the app and its extensions, then the helper, then the app.
+for nested in "$packaged"/Contents/MacOS/* "$packaged"/Contents/Frameworks/* \
+  "$packaged"/Contents/PlugIns/*.appex; do
   [[ -e "$nested" && "$(basename "$nested")" != "$main_executable" ]] || continue
   codesign --force --sign "$identity" "${timestamp[@]}" \
     --preserve-metadata=identifier,entitlements,flags "$nested"
@@ -134,11 +142,18 @@ echo "==> Verifying $packaged"
 codesign --verify --deep --strict --verbose=2 "$packaged"
 
 if codesign -d --entitlements - --xml "$packaged/Contents/Helpers/canvas" 2>/dev/null |
-  grep -q 'com.apple.security.app-sandbox'; then
+  grep 'com.apple.security.app-sandbox' >/dev/null; then
   fail "the helper carries the sandbox entitlement"
 fi
-codesign -dv "$packaged/Contents/Helpers/canvas" 2>&1 | grep -q 'flags=.*runtime' ||
+codesign -dv "$packaged/Contents/Helpers/canvas" 2>&1 | grep 'flags=.*runtime' >/dev/null ||
   fail "the helper is not signed with the hardened runtime"
+
+for plugin in "${expected_plugins[@]}"; do
+  codesign -d --entitlements - --xml "$packaged/Contents/PlugIns/$plugin" 2>/dev/null |
+    grep 'com.apple.security.app-sandbox' >/dev/null ||
+    fail "the extension $plugin is not sandboxed"
+done
+echo "Quick Look: ${expected_plugins[*]} signed and sandboxed"
 
 libraries="$(find "$packaged" -name "$library" -type d | wc -l | tr -d ' ')"
 [[ "$libraries" == "1" ]] || fail "the app holds $libraries copies of $library, not one"

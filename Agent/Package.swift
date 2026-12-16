@@ -37,6 +37,7 @@ let package = Package(
         .product(name: "CoreBehaviour", package: "Shared"),
         .product(name: "DiagramFiles", package: "Shared"),
         .product(name: "CanvasRender", package: "Shared"),
+        .product(name: "DiagramPictures", package: "Shared"),
         .product(name: "CoreGeometry", package: "Shared"),
         .product(name: "MermaidRender", package: "Shared"),
         .product(name: "AgentPresence", package: "Shared"),

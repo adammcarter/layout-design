@@ -6,9 +6,10 @@ Everything is built and tested through Xcode, driven by the Xcode MCP tools. One
 
 ```text
   LayoutDesign.xcworkspace            scheme: LayoutDesign
-  ├─ App/LayoutDesign.xcodeproj       app target LayoutDesign, test target LayoutDesignTests
+  ├─ App/LayoutDesign.xcodeproj       app target LayoutDesign, test target LayoutDesignTests,
+  │                                   extensions QuickLookPreview, QuickLookThumbnail
   ├─ App/AppModules                   package: CanvasView, AppUI (+ tests)
-  ├─ Shared                           package: Core*, DiagramFiles, CanvasRender, MermaidRender, AgentPresence (+ tests)
+  ├─ Shared                           package: Core*, DiagramFiles, CanvasRender, DiagramPictures, MermaidRender, AgentPresence (+ tests)
   └─ Agent                            package: AgentMCP, AgentCLI, canvas (+ tests)
 ```
 
@@ -45,14 +46,14 @@ The Xcode MCP server keeps workspaces in memory for as long as it runs. Three ru
 
 `App/LayoutDesign.xcodeproj`, with its files in `App/LayoutDesign/`, a folder Xcode keeps in step with the disk: add a file by putting it there.
 
-- It holds only `LayoutDesignApp.swift` (which starts `AppUI`'s `DiagramViewerScene`), the app icon, the asset catalogue and `Info.plist`.
+- It holds only `LayoutDesignApp.swift` (which starts `AppUI`'s `DiagramViewerScene`), the app icon, the asset catalogue and `Info.plist`, and the two Quick Look extensions in `App/QuickLookPreview/` and `App/QuickLookThumbnail/`, which link `DiagramPictures` from `../Shared` ([quick-look.md](quick-look.md)).
 - Mac only, macOS 27, Swift 6, warnings are errors. All three packages build with `-warnings-as-errors` too.
 - The app icon is `AppIcon.icon`, an Icon Composer file; its name matches `ASSETCATALOG_COMPILER_APPICON_NAME` (`AppIcon`), so Xcode uses it over the empty `AppIcon` set in the asset catalogue and builds `AppIcon.icns` and `Assets.car` from it. Edit it in Icon Composer.
 - `Info.plist` declares the `.diagram` file type and is merged into the one Xcode generates.
 - The sandbox comes from build settings (`ENABLE_APP_SANDBOX`); there is no entitlements file.
 - App identifiers start `com.adammcarter.`. A scratch or spike app never claims the `.diagram` type or an identifier that starts with the real app's.
 
-`LayoutDesignTests` (`App/LayoutDesignTests/`) is not hosted by the app. `BuiltAppTests` reads the built app from the outside and never starts it: the bundle identifier, the exported `.diagram` type (JSON, role Editor), and the sandbox with read and write access to files the person picks, and that the `canvas` built beside it reports the app's version.
+`LayoutDesignTests` (`App/LayoutDesignTests/`) is not hosted by the app. `BuiltAppTests` reads the built app from the outside and never starts it: the bundle identifier, the exported `.diagram` type (JSON, role Editor), and the sandbox with read and write access to files the person picks, and that the `canvas` built beside it reports the app's version. `BuiltQuickLookTests` reads the two extensions the same way.
 
 ## Outside libraries
 
@@ -78,14 +79,15 @@ The exact versions, with what they pull in, are recorded in `Agent/Package.resol
 
   <folder>/LayoutDesign.app/Contents/
   ├─ MacOS/LayoutDesign
+  ├─ PlugIns/QuickLook*.appex               Xcode embeds them; signed again, keeping their sandbox
   ├─ Helpers/canvas                         hardened runtime, no entitlements
   ├─ Resources/Shared_MermaidRender.bundle  the one copy, used by the app and canvas
   └─ Resources/skills/<skill>/SKILL.md      the Agent Skills, as in Agent/Plugin/skills
 ```
 
-- It copies the app with `ditto`, adds `Helpers/canvas` and `Resources/skills`, signs other code in `MacOS` and `Frameworks`, then the helper (identifier `com.adammcarter.LayoutDesign.canvas`), then the app with the entitlements read from the built app.
-- It refuses a skills folder with a skill that has no `SKILL.md`, a built app that already has `Helpers` or `Resources/skills`, an output folder that already holds the app, or one under `/Applications`, `/System` or `/Library`.
-- It then checks the copy: `codesign --verify --deep --strict`, no sandbox entitlement on the helper, one Mermaid bundle, the skills the same as the source with a `SKILL.md` in every folder, `canvas --version` equal to the app's `CFBundleShortVersionString`, and `canvas mcp` answering `initialize` and listing 14 tools and drawing a Mermaid block in a temporary project. Any failure stops it with a sentence.
+- It copies the app with `ditto`, adds `Helpers/canvas` and `Resources/skills`, signs other code in `MacOS`, `Frameworks` and `PlugIns` (the Quick Look extensions, keeping their entitlements), then the helper (identifier `com.adammcarter.LayoutDesign.canvas`), then the app with the entitlements read from the built app.
+- It refuses a built app without both Quick Look extensions in `PlugIns`, a skills folder with a skill that has no `SKILL.md`, a built app that already has `Helpers` or `Resources/skills`, an output folder that already holds the app, or one under `/Applications`, `/System` or `/Library`.
+- It then checks the copy: `codesign --verify --deep --strict`, no sandbox entitlement on the helper, the sandbox on both extensions, one Mermaid bundle, the skills the same as the source with a `SKILL.md` in every folder, `canvas --version` equal to the app's `CFBundleShortVersionString`, and `canvas mcp` answering `initialize` and listing 14 tools and drawing a Mermaid block in a temporary project. Any failure stops it with a sentence.
 - The app's `MARKETING_VERSION` is the version; `AgentMCPServer.version` is set to the same string, and the Claude Code plugin's `Agent/Plugin/.claude-plugin/plugin.json` carries it too. `BuiltAppTests` also runs the built `canvas --version` from the products folder and compares it.
 
 ### The release workflow
@@ -109,7 +111,7 @@ The exact versions, with what they pull in, are recorded in `Agent/Package.resol
 To cut a release:
 
 1. Run the full suite with `RunAllTests` in Xcode: 0 failed, 0 skipped. This is the release gate.
-2. Set the new version in `MARKETING_VERSION` (both targets in `project.xcproj`), `AgentMCPServer.version` and `plugin.json`, and commit it to `main`.
+2. Set the new version in `MARKETING_VERSION` (all four targets in `project.xcproj`), `AgentMCPServer.version` and `plugin.json`, and commit it to `main`.
 3. Tag that commit `vX.Y.Z` and push the tag. The workflow refuses a tag that does not name the app's version.
 
 ## Commits: format and lint
