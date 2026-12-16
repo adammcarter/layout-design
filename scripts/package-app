@@ -121,7 +121,7 @@ ditto "$skills" "$packaged/Contents/Resources/skills"
 echo "==> Signing"
 codesign -d --entitlements - --xml "$app" >"$work/app.entitlements" 2>/dev/null
 app_options=()
-if codesign -dv "$app" 2>&1 | grep -q 'flags=.*runtime'; then
+if codesign -dv "$app" 2>&1 | grep 'flags=.*runtime' >/dev/null; then
   app_options=(--options runtime)
 fi
 main_executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$packaged/Contents/Info.plist")"
@@ -142,15 +142,15 @@ echo "==> Verifying $packaged"
 codesign --verify --deep --strict --verbose=2 "$packaged"
 
 if codesign -d --entitlements - --xml "$packaged/Contents/Helpers/canvas" 2>/dev/null |
-  grep -q 'com.apple.security.app-sandbox'; then
+  grep 'com.apple.security.app-sandbox' >/dev/null; then
   fail "the helper carries the sandbox entitlement"
 fi
-codesign -dv "$packaged/Contents/Helpers/canvas" 2>&1 | grep -q 'flags=.*runtime' ||
+codesign -dv "$packaged/Contents/Helpers/canvas" 2>&1 | grep 'flags=.*runtime' >/dev/null ||
   fail "the helper is not signed with the hardened runtime"
 
 for plugin in "${expected_plugins[@]}"; do
   codesign -d --entitlements - --xml "$packaged/Contents/PlugIns/$plugin" 2>/dev/null |
-    grep -q 'com.apple.security.app-sandbox' ||
+    grep 'com.apple.security.app-sandbox' >/dev/null ||
     fail "the extension $plugin is not sandboxed"
 done
 echo "Quick Look: ${expected_plugins[*]} signed and sandboxed"
