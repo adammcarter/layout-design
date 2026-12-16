@@ -93,24 +93,24 @@ The exact versions, with what they pull in, are recorded in `Agent/Package.resol
 `.github/workflows/release.yml` runs on GitHub's `xcode-27` runner with Xcode 27.2, and is the only place `xcodebuild` runs.
 
 ```text
-  build job (contents: read)                         publish job (contents: write, tags only)
-  ├─ pin packages from Agent/Package.resolved        ├─ fetch LayoutDesign.zip
-  ├─ xcodebuild test, scheme LayoutDesign            └─ gh release create vX.Y.Z LayoutDesign.zip
-  ├─ xcodebuild build Release, signed ad hoc
+  test job (reports only)          build job (contents: read)                 publish job (contents: write, tags only)
+  └─ xcodebuild test, one at a time ├─ pin packages from Agent/Package.resolved ├─ fetch LayoutDesign.zip
+                                    ├─ xcodebuild build Release, signed ad hoc  └─ gh release create vX.Y.Z LayoutDesign.zip
   ├─ tag = "v" + CFBundleShortVersionString (tags only)
   ├─ scripts/package-app --identity -
   └─ ditto -c -k --keepParent → LayoutDesign.zip (workflow artifact)
 ```
 
-- A push of a tag `vX.Y.Z` runs both jobs and publishes the release `vX.Y.Z` with the one asset `LayoutDesign.zip`, which holds `LayoutDesign.app` at its top level. The latest one is always at `https://github.com/adammcarter/layout-design/releases/latest/download/LayoutDesign.zip`.
-- The tests run one at a time (`-parallel-testing-enabled NO`): the hosted runner has 3 cores, and there the `CoordinatedDiagramFile` deadline tests hang when they run side by side.
-- Run by hand (`gh workflow run release.yml --ref <branch>`), it builds, tests and packages, keeps `LayoutDesign.zip` as a workflow artifact, and publishes nothing.
+- A push of a tag `vX.Y.Z` runs all three jobs and publishes the release `vX.Y.Z` with the one asset `LayoutDesign.zip`, which holds `LayoutDesign.app` at its top level. The latest one is always at `https://github.com/adammcarter/layout-design/releases/latest/download/LayoutDesign.zip`.
+- The test job reports and never holds the release back: on the runner's virtual display some canvas animation and bottom bar tests fail that pass in Xcode. The tests run one at a time (`-parallel-testing-enabled NO`): the hosted runner has 3 cores, and there the `CoordinatedDiagramFile` deadline tests hang when they run side by side.
+- Run by hand (`gh workflow run release.yml --ref <branch>`), it tests, builds and packages, keeps `LayoutDesign.zip` as a workflow artifact, and publishes nothing.
 - Signing is ad hoc (`CODE_SIGN_IDENTITY=-`): the app is not notarised, so it is fetched with `curl`, which sets no quarantine flag, not with a browser.
 
 To cut a release:
 
-1. Set the new version in `MARKETING_VERSION` (both targets in `project.xcproj`), `AgentMCPServer.version` and `plugin.json`, and commit it to `main`.
-2. Tag that commit `vX.Y.Z` and push the tag. The workflow refuses a tag that does not name the app's version.
+1. Run the full suite with `RunAllTests` in Xcode: 0 failed, 0 skipped. This is the release gate.
+2. Set the new version in `MARKETING_VERSION` (both targets in `project.xcproj`), `AgentMCPServer.version` and `plugin.json`, and commit it to `main`.
+3. Tag that commit `vX.Y.Z` and push the tag. The workflow refuses a tag that does not name the app's version.
 
 ## Commits: format and lint
 
