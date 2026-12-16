@@ -10,7 +10,7 @@ public struct AgentMCPServer: Sendable {
   /// The server's version: the one place the tool writes it. `initialize` serves it, and
   /// `canvas --version` reports it. It is the app's version (`MARKETING_VERSION`), the same
   /// string; `BuiltAppTests` and `scripts/package-app` refuse a difference.
-  public static let version = "1.0"
+  public static let version = "0.1.0"
 
   static let name = "canvas"
   static let title = "Diagram canvas"

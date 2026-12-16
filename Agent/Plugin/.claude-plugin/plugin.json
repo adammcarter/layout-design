@@ -1,6 +1,6 @@
 {
   "name": "layout-design",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A shared diagram canvas: Claude draws systems as boxes, groups and labelled arrows in .diagram files, and you edit the same diagram in the Layout Design Mac app.",
   "author": {
     "name": "adammcarter"
